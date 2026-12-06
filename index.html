@@ -60,6 +60,9 @@
   <!-- Pre-compiled Production Tailwind Stylesheet -->
   <link rel="stylesheet" href="./styles.css" />
 
+  <!-- GoatCounter Privacy-Friendly Analytics (cookie-free; ignores localhost automatically) -->
+  <script data-goatcounter="https://jdog2004.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
   <!-- Brand Design Tokens & Minimal Editorial Typography Rules -->
   <style>
     :root {
@@ -1393,12 +1396,17 @@
 
       if (isLocalPreviewHost()) return;
 
-      if (cfg.goatcounterCode) {
+      if (cfg.goatcounterCode && !document.querySelector("script[data-goatcounter]")) {
         const code = encodeURIComponent(cfg.goatcounterCode.trim());
         const gcScript = document.createElement("script");
         gcScript.async = true;
         gcScript.src = "https://gc.zgo.at/count.js";
         gcScript.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+        gcScript.addEventListener("load", () => {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count();
+          }
+        });
         document.head.appendChild(gcScript);
       }
 
