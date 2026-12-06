@@ -35,11 +35,16 @@
       "addressCountry": "CA"
     },
     "affiliation": [
-      { "@type": "Organization", "name": "Urban Tactical" },
-      { "@type": "Organization", "name": "Manitoba Coin Club" },
-      { "@type": "Organization", "name": "JG Numismatics" },
-      { "@type": "Organization", "name": "Manitoba Motorcycle Ride for Dad" }
+      { "@type": "Organization", "name": "Urban Tactical", "url": "https://urbantactical.com/" },
+      { "@type": "Organization", "name": "Manitoba Coin Club", "url": "https://www.manitobacoinclub.org/" },
+      { "@type": "Organization", "name": "JG Numismatics", "url": "https://jacksongordon.ca/" },
+      { "@type": "Organization", "name": "Manitoba Motorcycle Ride for Dad", "url": "https://ridefordad.ca/chapter/manitoba/" }
     ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "I.H. Asper School of Business, University of Manitoba",
+      "url": "https://umanitoba.ca/asper"
+    },
     "sameAs": [
       "https://youtube.com/@jacksongordon7945",
       "https://www.linkedin.com/in/jackson-gordon-306b29242/"
@@ -105,6 +110,20 @@
     /* Subtle museum radial spotlight for ancient coin PNGs */
     .coin-stage {
       background: radial-gradient(circle at 50% 48%, #34302b 0%, #201e1c 75%, #1a1816 100%);
+    }
+
+    /* Clickable affiliations strip polish */
+    .affiliation-link .affiliation-arrow {
+      opacity: 0.45;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .affiliation-link:hover .affiliation-arrow,
+    .affiliation-link:focus-visible .affiliation-arrow {
+      opacity: 1;
+      transform: translate(1.5px, -1.5px);
+    }
+    .affiliation-link:hover .affiliation-role {
+      color: var(--accent);
     }
 
     /* Subtle scroll-reveal motion (respects prefers-reduced-motion) */
@@ -316,37 +335,81 @@
     <section aria-label="Affiliations and Credentials" class="bg-[#2c2926] border-y border-[var(--border)]/60">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-7">
         <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          <div class="flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5">
+          <a
+            data-affiliation="urbanTactical"
+            href="https://urbantactical.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="affiliation-link group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          >
             <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
-            <div>
-              <p class="text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">Urban Tactical</p>
-              <p class="text-sm font-medium text-[var(--foreground)] mt-0.5">Key Account Manager</p>
+            <div class="min-w-0">
+              <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
+                <span>Urban Tactical</span>
+                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </p>
+              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">Key Account Manager</p>
             </div>
-          </div>
+          </a>
 
-          <div class="flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5">
+          <a
+            data-affiliation="asperSchool"
+            href="https://umanitoba.ca/asper"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="affiliation-link group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          >
             <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
-            <div>
-              <p class="text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">Asper School of Business</p>
-              <p class="text-sm font-medium text-[var(--foreground)] mt-0.5">B.Comm · Accounting &amp; Marketing</p>
+            <div class="min-w-0">
+              <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
+                <span>Asper School of Business</span>
+                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </p>
+              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">B.Comm · Accounting &amp; Marketing</p>
             </div>
-          </div>
+          </a>
 
-          <div class="flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5">
+          <a
+            data-affiliation="manitobaCoinClub"
+            href="https://www.manitobacoinclub.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="affiliation-link group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          >
             <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
-            <div>
-              <p class="text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">Manitoba Coin Club</p>
-              <p class="text-sm font-medium text-[var(--foreground)] mt-0.5">Board Director &amp; Newsletter Editor</p>
+            <div class="min-w-0">
+              <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
+                <span>Manitoba Coin Club</span>
+                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </p>
+              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">Board Director &amp; Newsletter Editor</p>
             </div>
-          </div>
+          </a>
 
-          <div class="flex items-start gap-3.5">
+          <a
+            data-affiliation="rideForDad"
+            href="https://ridefordad.ca/chapter/manitoba/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="affiliation-link group flex items-start gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          >
             <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
-            <div>
-              <p class="text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">Ride for Dad Manitoba</p>
-              <p class="text-sm font-medium text-[var(--foreground)] mt-0.5">Media Relations Coordinator</p>
+            <div class="min-w-0">
+              <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
+                <span>Ride for Dad Manitoba</span>
+                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </p>
+              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">Media Relations Coordinator</p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1122,6 +1185,21 @@
       contactPhoneHref: "tel:+12045211223",
       youtubeUrl: "https://youtube.com/@jacksongordon7945",
       linkedinUrl: "https://www.linkedin.com/in/jackson-gordon-306b29242/",
+      affiliations: {
+        urbanTactical: "https://urbantactical.com/",
+        asperSchool: "https://umanitoba.ca/asper",
+        manitobaCoinClub: "https://www.manitobacoinclub.org/",
+        rideForDad: "https://ridefordad.ca/chapter/manitoba/"
+      },
+      // Privacy-friendly analytics: add one or more IDs to enable automatically on live domains
+      analytics: {
+        // Free, cookie-free pageviews & custom events: https://www.goatcounter.com/ (e.g., "jacksongordon")
+        goatcounterCode: "",
+        // Free, cookie-free pageviews & Core Web Vitals: Cloudflare Dashboard -> Web Analytics token
+        cloudflareToken: "",
+        // Optional Google Analytics 4 Measurement ID (e.g., "G-XXXXXXXXXX")
+        ga4MeasurementId: ""
+      },
       // Optional overrides: leave blank to use zero-setup FormSubmit AJAX delivery
       web3formsAccessKey: "",
       googleAppsScriptUrl: ""
@@ -1258,6 +1336,94 @@
       document.querySelectorAll("[data-linkedin-link]").forEach((el) => {
         el.href = SITE_CONFIG.linkedinUrl;
       });
+      document.querySelectorAll("[data-affiliation]").forEach((el) => {
+        const key = el.getAttribute("data-affiliation");
+        if (key && SITE_CONFIG.affiliations && SITE_CONFIG.affiliations[key]) {
+          el.href = SITE_CONFIG.affiliations[key];
+        }
+      });
+    }
+
+    /**
+     * Privacy-Friendly Analytics Loader & Custom Event Tracker
+     * Supports GoatCounter, Cloudflare Web Analytics, and optional GA4.
+     * Automatically skips localhost/file previews so dev checks never pollute stats.
+     */
+    function isLocalPreviewHost() {
+      const host = window.location.hostname;
+      return window.location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1";
+    }
+
+    function trackEvent(eventPath, title) {
+      if (isLocalPreviewHost()) return;
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: eventPath,
+            title: title || eventPath,
+            event: true
+          });
+        }
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventPath.replace(/[^a-zA-Z0-9_]/g, "_"), {
+            event_label: title || eventPath
+          });
+        }
+      } catch (err) {
+        // Keep analytics strictly non-blocking
+      }
+    }
+
+    function initAnalytics() {
+      const cfg = SITE_CONFIG.analytics || {};
+
+      // Wire interaction event listeners (no-ops unless a provider is configured)
+      document.querySelectorAll("[data-affiliation]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const key = el.getAttribute("data-affiliation") || "unknown";
+          trackEvent(`affiliation/${key}`, `Affiliation: ${key}`);
+        });
+      });
+      document.querySelectorAll("[data-youtube-link]").forEach((el) => {
+        el.addEventListener("click", () => trackEvent("outbound/youtube", "YouTube channel"));
+      });
+      document.querySelectorAll("[data-linkedin-link]").forEach((el) => {
+        el.addEventListener("click", () => trackEvent("outbound/linkedin", "LinkedIn profile"));
+      });
+
+      if (isLocalPreviewHost()) return;
+
+      if (cfg.goatcounterCode) {
+        const code = encodeURIComponent(cfg.goatcounterCode.trim());
+        const gcScript = document.createElement("script");
+        gcScript.async = true;
+        gcScript.src = "https://gc.zgo.at/count.js";
+        gcScript.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+        document.head.appendChild(gcScript);
+      }
+
+      if (cfg.cloudflareToken) {
+        const cfScript = document.createElement("script");
+        cfScript.defer = true;
+        cfScript.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        cfScript.setAttribute("data-cf-beacon", JSON.stringify({ token: cfg.cloudflareToken.trim() }));
+        document.head.appendChild(cfScript);
+      }
+
+      if (cfg.ga4MeasurementId) {
+        const id = cfg.ga4MeasurementId.trim();
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag("js", new Date());
+        window.gtag("config", id, { anonymize_ip: true });
+
+        const gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+        document.head.appendChild(gaScript);
+      }
     }
 
     /**
@@ -1399,6 +1565,9 @@
 
       isCoinZoomed = !isCoinZoomed;
       if (isCoinZoomed) {
+        const entry = CHRONOLOGICAL_TIMELINE[activeTimelineStep];
+        const coin = entry ? FEATURED_COINS[entry.coinIndex] : null;
+        if (coin) trackEvent(`coin-zoom/${coin.slug}`, `Zoom 2x: ${coin.title}`);
         stage.classList.remove("cursor-zoom-in");
         stage.classList.add("cursor-zoom-out");
         if (zoomLabel) zoomLabel.textContent = "Reset 1×";
@@ -1480,6 +1649,7 @@
       }
 
       panel.classList.remove("hidden");
+      trackEvent(`coin-study/${coin.slug}`, `Study coin: ${coin.title}`);
 
       if (shouldScroll) {
         const header = document.getElementById("site-header");
@@ -1532,6 +1702,7 @@
             inquirySelect.value = "Coin collecting";
           }
           if (messageField && coin) {
+            trackEvent(`coin-discuss/${coin.slug}`, `Discuss coin: ${coin.title}`);
             messageField.value = `Hi Jackson, I'd love to discuss the ${coin.title} (${coin.period}) from your collection.`;
           }
 
@@ -1749,6 +1920,7 @@
       if (copyEmailBtn && copyEmailLabel) {
         copyEmailBtn.addEventListener("click", async () => {
           const ok = await copyTextSafely(SITE_CONFIG.contactEmail);
+          trackEvent("contact/copy-email", "Copy email address");
           copyEmailLabel.textContent = ok ? "Copied" : SITE_CONFIG.contactEmail;
           setTimeout(() => {
             copyEmailLabel.textContent = "Copy";
@@ -1788,6 +1960,7 @@
           setTimeout(() => URL.revokeObjectURL(url), 1500);
 
           if (saveVcardLabel) {
+            trackEvent("contact/download-vcard", "Download contact card (.vcf)");
             saveVcardLabel.textContent = "Contact Card Downloaded";
             setTimeout(() => {
               saveVcardLabel.textContent = "Save Contact Card (.vcf)";
@@ -1931,6 +2104,7 @@
           }
 
           showConfirmation(true, subject, formattedText);
+          trackEvent("contact/form-submit", `Contact form: ${inquiryVal}`);
         } catch (err) {
           if (errorBanner) {
             errorBanner.textContent = `Direct delivery hit a temporary network issue. You can still send your message immediately using the email options below.`;
@@ -1969,6 +2143,7 @@
         yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
       }
       applyCentralizedAssets();
+      initAnalytics();
       renderHistoricalTimeline();
       initInlineCoinStudyControls();
       initNavigation();
