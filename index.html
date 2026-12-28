@@ -594,185 +594,167 @@
     </section>
 
     <!-- =====================================================================
-         5. FEATURED COINS SECTION (#coins)
+         5. ANCIENT COIN MUSEUM GATEWAY (#coins)
          ===================================================================== -->
     <section id="coins" class="scroll-mt-20 py-16 sm:py-20 bg-[var(--section-light)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
         <div data-reveal class="max-w-2xl mb-10 sm:mb-12 space-y-2.5">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
-            Featured coins
+            Ancient Coin Museum
           </span>
           <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-[var(--foreground)]">
             Objects with <em>stories to tell.</em>
           </h2>
           <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed pt-1">
-            Selected pieces from my collection of ancient Greek and Roman coins, arranged chronologically from 350 BC to AD 117.
+            My collection of ancient Greek and Roman coinage lives in its own dedicated digital museum—step inside to explore high-resolution coin plates, eras, and historical notes.
           </p>
         </div>
 
-        <!-- Interactive Historical Timeline with Coin Photos (350 BC – AD 117) -->
+        <!-- Ancient Coin Museum Visual Gateway -->
         <div data-reveal class="rounded-3xl bg-[var(--background)]/75 border border-[var(--border)]/80 p-5 sm:p-7 shadow-xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[var(--border)]/60">
             <div class="flex items-center gap-2.5">
               <span class="text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
-                Historical Timeline
+                Digital Exhibition
               </span>
-              <span class="text-xs text-[var(--muted-foreground)]">· 350 BC – AD 117</span>
+              <span class="text-xs text-[var(--muted-foreground)]">· Ancient Greece &amp; Rome</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)]">
-              Select <span class="text-[var(--foreground)] font-medium">Study coin</span> on any issue to view full details below
+              Select any highlight or enter below to browse the full museum
             </p>
           </div>
 
-          <!-- Horizontal Chronological Connector Line (Desktop) -->
-          <div class="hidden lg:grid grid-cols-4 gap-5 mb-3 px-6" aria-hidden="true">
-            <div class="relative flex items-center">
-              <span class="w-3 h-3 rounded-full bg-[var(--accent)] ring-4 ring-[var(--accent)]/20 z-10"></span>
-              <span class="h-px flex-1 bg-gradient-to-r from-[var(--accent)] to-[var(--border)]"></span>
-            </div>
-            <div class="relative flex items-center">
-              <span class="w-3 h-3 rounded-full bg-[var(--accent)] ring-4 ring-[var(--accent)]/20 z-10"></span>
-              <span class="h-px flex-1 bg-gradient-to-r from-[var(--accent)] to-[var(--border)]"></span>
-            </div>
-            <div class="relative flex items-center">
-              <span class="w-3 h-3 rounded-full bg-[var(--accent)] ring-4 ring-[var(--accent)]/20 z-10"></span>
-              <span class="h-px flex-1 bg-gradient-to-r from-[var(--accent)] to-[var(--border)]"></span>
-            </div>
-            <div class="relative flex items-center">
-              <span class="w-3 h-3 rounded-full bg-[var(--accent)] ring-4 ring-[var(--accent)]/20 z-10"></span>
-              <span class="h-px flex-1 bg-gradient-to-r from-[var(--accent)]/60 to-transparent"></span>
-            </div>
-          </div>
-
-          <!-- 4 Chronological Coin Cards -->
-          <div id="coins-timeline-track" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-        </div>
-
-        <!-- Inline On-Page Coin Study Panel (Revealed when clicking "Study coin") -->
-        <div
-          id="coin-inline-study"
-          aria-live="polite"
-          class="hidden mt-6 rounded-3xl bg-[var(--card)] border border-[var(--accent)]/65 shadow-2xl overflow-hidden transition-all duration-300"
-        >
-          <!-- Study Panel Header Bar -->
-          <div class="flex items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-[var(--background)]/65 border-b border-[var(--border)]/70">
-            <div class="flex items-center gap-3">
-              <span id="study-coin-counter" class="text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
-                Closer Study · 01 of 04
-              </span>
-              <span class="hidden sm:inline text-xs text-[var(--muted-foreground)]/80">
-                · Click photograph to toggle 2× zoom
-              </span>
-            </div>
-            <button
-              id="study-close-btn"
-              type="button"
-              aria-label="Close coin study details"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          <!-- 4 Highlight Plates Linking Straight to the Museum -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <a
+              data-museum-link
+              data-museum-source="corinthian-stater"
+              href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
             >
-              <span>Close</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+                <img
+                  src="./jackson-coin-3.webp"
+                  alt="Both sides of a Corinthian silver stater showing Pegasus and Athena"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Corinthian+Stater';"
+                  class="block w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
+                />
+              </div>
+              <div class="p-4 sm:p-5 space-y-1">
+                <p class="text-xs font-medium tracking-wider uppercase text-[var(--accent)]">Ancient Greece · 350–300 BC</p>
+                <h3 class="font-serif-display text-2xl font-normal text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                  Corinthian Stater
+                </h3>
+              </div>
+            </a>
 
-          <!-- 2-Column Interactive Coin Study Body -->
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <!-- Left Column: Interactive 2x Zoom Coin Stage -->
-            <div
-              id="study-coin-stage"
-              role="button"
-              tabindex="0"
-              aria-label="Toggle 2x magnification on coin photograph"
-              class="lg:col-span-6 relative min-h-[220px] sm:min-h-[280px] lg:min-h-[340px] coin-stage p-4 sm:p-5 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[var(--border)]/70 overflow-hidden cursor-zoom-in select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+            <a
+              data-museum-link
+              data-museum-source="ar-quadrigatus"
+              href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
             >
-              <img
-                id="study-coin-image"
-                src=""
-                alt=""
-                class="block w-full h-full max-h-[300px] object-contain transition-transform duration-200 ease-out drop-shadow-[0_14px_26px_rgba(0,0,0,0.75)] pointer-events-none"
-              />
-              <span
-                class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-[var(--surface-glass)] text-[var(--accent)] border border-[var(--border)]/80 backdrop-blur-md pointer-events-none"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m5 0a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-                <span id="study-zoom-label">Zoom 2×</span>
-              </span>
-            </div>
-
-            <!-- Right Column: Curatorial Information & Notes -->
-            <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-              <div class="space-y-5">
-                <div class="space-y-2">
-                  <p id="study-coin-period" class="text-xs sm:text-sm font-medium tracking-wide text-[var(--accent)]"></p>
-                  <h3 id="study-coin-title" class="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--foreground)]"></h3>
-                  <p id="study-coin-summary" class="text-base sm:text-lg text-[var(--foreground)]/90 leading-relaxed pt-1"></p>
-                </div>
-
-                <div class="h-px w-full bg-[var(--border)]/70"></div>
-
-                <div class="space-y-3">
-                  <h4 class="text-xs font-medium tracking-[0.16em] uppercase text-[var(--muted-foreground)]">
-                    Curatorial Note
-                  </h4>
-                  <p id="study-coin-story" class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed"></p>
-                  <ul id="study-coin-notes" class="pt-2 space-y-2 text-sm text-[var(--foreground)]/90"></ul>
-                </div>
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+                <img
+                  src="./jackson-coin-1.webp"
+                  alt="Both sides of a Roman silver quadrigatus with a paired head and quadriga scene"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Roman+Quadrigatus';"
+                  class="block w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
+                />
               </div>
-
-              <!-- Previous / Discuss / Next Controls -->
-              <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)]/70">
-                <div class="flex items-center gap-2">
-                  <button
-                    id="study-prev-btn"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>Prev</span>
-                  </button>
-
-                  <button
-                    id="study-next-btn"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-                  >
-                    <span>Next</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
-
-                <button
-                  id="study-discuss-btn"
-                  type="button"
-                  class="btn-gold-gradient inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-md shadow-black/25 transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                  <span>Discuss this coin</span>
-                </button>
+              <div class="p-4 sm:p-5 space-y-1">
+                <p class="text-xs font-medium tracking-wider uppercase text-[var(--accent)]">Roman Republic · c. 225–212 BC</p>
+                <h3 class="font-serif-display text-2xl font-normal text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                  Roman Quadrigatus
+                </h3>
               </div>
-            </div>
+            </a>
+
+            <a
+              data-museum-link
+              data-museum-source="calpurnius-piso-frugi"
+              href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            >
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+                <img
+                  src="./jackson-coin-4.webp"
+                  alt="Both sides of a Roman Republican denarius with a portrait and horseman"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Calpurnius+Piso+Frugi';"
+                  class="block w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
+                />
+              </div>
+              <div class="p-4 sm:p-5 space-y-1">
+                <p class="text-xs font-medium tracking-wider uppercase text-[var(--accent)]">Roman Republic · c. 90 BC</p>
+                <h3 class="font-serif-display text-2xl font-normal text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                  Calpurnius Piso Frugi Denarius
+                </h3>
+              </div>
+            </a>
+
+            <a
+              data-museum-link
+              data-museum-source="trajan-denarius"
+              href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            >
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+                <img
+                  src="./jackson-coin-2.webp"
+                  alt="Both sides of a Roman silver denarius showing Trajan and a standing reverse figure"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Trajan+Denarius';"
+                  class="block w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
+                />
+              </div>
+              <div class="p-4 sm:p-5 space-y-1">
+                <p class="text-xs font-medium tracking-wider uppercase text-[var(--accent)]">Roman Empire · AD 98–117</p>
+                <h3 class="font-serif-display text-2xl font-normal text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                  Trajan Denarius
+                </h3>
+              </div>
+            </a>
           </div>
         </div>
 
-        <!-- Single Centered CTA Button: Watch Presentations -->
-        <div class="mt-9 sm:mt-10 flex justify-center">
+        <!-- Gateway CTAs: Enter Ancient Coin Museum & Watch Presentations -->
+        <div class="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            data-museum-link
+            data-museum-source="gateway-cta"
+            href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold-gradient w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg shadow-black/25 transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <span>Enter the Ancient Coin Museum</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+
           <a
             data-youtube-link
             href="https://youtube.com/@jacksongordon7945"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-gold-gradient inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg shadow-black/25 transition-all duration-200 hover:-translate-y-0.5"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium text-[var(--foreground)] border border-[var(--border)] bg-[var(--background)]/75 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -1249,65 +1231,6 @@
       service3Image: assetUrl("jackson-personal-5.webp")
     };
 
-    const FEATURED_COINS = [
-      {
-        slug: "ar-quadrigatus",
-        title: "Roman Quadrigatus",
-        period: "Roman Republic · c. 225–212 BC",
-        summary: "A silver issue pairing a Janiform head with Jupiter and Victory driving a quadriga.",
-        story: "This entry highlights the balanced, sculptural character of an early Roman silver coin. Its paired portrait and energetic chariot scene make it a strong starting point for conversations about imagery, authority, and the visual language of the Republic.",
-        alt: "Both sides of a Roman silver quadrigatus with a paired head and quadriga scene",
-        image: assetUrl("jackson-coin-1.webp"),
-        notes: [
-          "Silver coin photographed from both sides",
-          "Janiform portrait on the obverse",
-          "Quadriga scene and ROMA legend on the reverse"
-        ]
-      },
-      {
-        slug: "trajan-denarius",
-        title: "Trajan Denarius",
-        period: "Roman Empire · AD 98–117",
-        summary: "A Roman silver coin with the emperor’s portrait and a standing figure on the reverse.",
-        story: "The portrait, lettering, and reverse figure create a compact historical document. This entry considers how imperial coinage combined recognizable portraiture with carefully selected civic and political symbols.",
-        alt: "Both sides of a Roman silver denarius showing Trajan and a standing reverse figure",
-        image: assetUrl("jackson-coin-2.webp"),
-        notes: [
-          "Silver denarius photographed from both sides",
-          "Laureate portrait of Trajan",
-          "Standing reverse figure framed by a circular legend"
-        ]
-      },
-      {
-        slug: "corinthian-stater",
-        title: "Corinthian Stater",
-        period: "Ancient Greece · 350–300 BC",
-        summary: "A Greek silver stater featuring Pegasus and the helmeted head of Athena.",
-        story: "Pegasus and Athena give this coin an immediately recognizable visual identity. The entry focuses on the clarity of its mythological imagery and the way two compact surfaces carry a rich civic story.",
-        alt: "Both sides of a Corinthian silver stater showing Pegasus and Athena",
-        image: assetUrl("jackson-coin-3.webp"),
-        notes: [
-          "Silver stater photographed from both sides",
-          "Pegasus in flight",
-          "Helmeted head of Athena on the reverse"
-        ]
-      },
-      {
-        slug: "calpurnius-piso-frugi",
-        title: "Calpurnius Piso Frugi Denarius",
-        period: "Roman Republic · c. 90 BC",
-        summary: "A Republican denarius whose obverse portrait is paired with a lively horseman reverse.",
-        story: "This coin rewards close looking. Fine lettering, the textured portrait, and the movement of the horseman offer several points of entry for a presentation on Republican design and storytelling.",
-        alt: "Both sides of a Roman Republican denarius with a portrait and horseman",
-        image: assetUrl("jackson-coin-4.webp"),
-        notes: [
-          "Silver denarius photographed from both sides",
-          "Laureate portrait on the obverse",
-          "Horseman and control marks on the reverse"
-        ]
-      }
-    ];
-
     /**
      * Apply Centralized Media & Contact Links Across the DOM
      */
@@ -1424,7 +1347,11 @@
         el.addEventListener("click", () => trackEvent("outbound/linkedin", "LinkedIn profile"));
       });
       document.querySelectorAll("[data-museum-link]").forEach((el) => {
-        el.addEventListener("click", () => trackEvent("outbound/ancient-coin-museum", "Ancient Coin Museum"));
+        el.addEventListener("click", () => {
+          const source = el.getAttribute("data-museum-source");
+          const eventPath = source ? `outbound/ancient-coin-museum/${source}` : "outbound/ancient-coin-museum";
+          trackEvent(eventPath, source ? `Ancient Coin Museum (${source})` : "Ancient Coin Museum");
+        });
       });
 
       if (isLocalPreviewHost()) return;
@@ -1465,329 +1392,6 @@
         gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
         document.head.appendChild(gaScript);
       }
-    }
-
-    /**
-     * Render Interactive Historical Timeline with Coin Photos (350 BC – AD 117)
-     */
-    const CHRONOLOGICAL_TIMELINE = [
-      {
-        coinIndex: 2,
-        dateLabel: "350–300 BC",
-        era: "Classical Greece"
-      },
-      {
-        coinIndex: 0,
-        dateLabel: "c. 225–212 BC",
-        era: "Punic Wars · Republic"
-      },
-      {
-        coinIndex: 3,
-        dateLabel: "c. 90 BC",
-        era: "Late Roman Republic"
-      },
-      {
-        coinIndex: 1,
-        dateLabel: "AD 98–117",
-        era: "High Roman Empire"
-      }
-    ];
-
-    let activeTimelineStep = -1;
-    let isCoinZoomed = false;
-
-    function renderHistoricalTimeline() {
-      const track = document.getElementById("coins-timeline-track");
-      if (!track) return;
-
-      track.innerHTML = CHRONOLOGICAL_TIMELINE.map((item, step) => {
-        const coin = FEATURED_COINS[item.coinIndex];
-        if (!coin) return "";
-        return `
-          <article
-            data-timeline-step="${step}"
-            class="timeline-node group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col justify-between shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1"
-          >
-            <div>
-              <!-- Date & Era Header -->
-              <div class="px-4 py-3 bg-[var(--background)]/55 border-b border-[var(--border)]/60 flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold tracking-wider uppercase text-[var(--accent)]">
-                  ${item.dateLabel}
-                </span>
-                <span class="text-[11px] text-[var(--muted-foreground)] truncate">
-                  ${item.era}
-                </span>
-              </div>
-
-              <!-- Coin Photo Stage -->
-              <button
-                type="button"
-                data-study-step="${step}"
-                aria-label="Study ${coin.title}"
-                class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
-              >
-                <img
-                  src="${coin.image}"
-                  alt="${coin.alt}"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=${encodeURIComponent(coin.title)}';"
-                  class="block w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
-                />
-              </button>
-            </div>
-
-            <!-- Title & Study Coin Trigger -->
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-              <h3 class="font-serif-display text-2xl font-normal text-[var(--foreground)] leading-snug">
-                ${coin.title}
-              </h3>
-
-              <button
-                type="button"
-                data-study-step="${step}"
-                class="study-trigger-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--accent)]/70 bg-[var(--background)]/80 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-all duration-200 cursor-pointer"
-              >
-                <span>Study coin</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      track.querySelectorAll("[data-study-step]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const step = Number(btn.getAttribute("data-study-step")) || 0;
-          openInlineCoinStudy(step, true);
-        });
-      });
-    }
-
-    /**
-     * Inline On-Page Coin Study Panel (with 2x Zoom & Pan)
-     */
-    function resetCoinZoom() {
-      isCoinZoomed = false;
-      const stage = document.getElementById("study-coin-stage");
-      const img = document.getElementById("study-coin-image");
-      const zoomLabel = document.getElementById("study-zoom-label");
-      if (stage) {
-        stage.classList.remove("cursor-zoom-out");
-        stage.classList.add("cursor-zoom-in");
-      }
-      if (img) {
-        img.style.transformOrigin = "center center";
-        img.style.transform = "scale(1)";
-      }
-      if (zoomLabel) {
-        zoomLabel.textContent = "Zoom 2×";
-      }
-    }
-
-    function applyZoomPan(clientX, clientY) {
-      const stage = document.getElementById("study-coin-stage");
-      const img = document.getElementById("study-coin-image");
-      if (!stage || !img || !isCoinZoomed) return;
-      const rect = stage.getBoundingClientRect();
-      const xPct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-      const yPct = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
-      img.style.transformOrigin = `${xPct}% ${yPct}%`;
-      img.style.transform = "scale(2)";
-    }
-
-    function toggleCoinZoom(clientX, clientY) {
-      const stage = document.getElementById("study-coin-stage");
-      const img = document.getElementById("study-coin-image");
-      const zoomLabel = document.getElementById("study-zoom-label");
-      if (!stage || !img) return;
-
-      isCoinZoomed = !isCoinZoomed;
-      if (isCoinZoomed) {
-        const entry = CHRONOLOGICAL_TIMELINE[activeTimelineStep];
-        const coin = entry ? FEATURED_COINS[entry.coinIndex] : null;
-        if (coin) trackEvent(`coin-zoom/${coin.slug}`, `Zoom 2x: ${coin.title}`);
-        stage.classList.remove("cursor-zoom-in");
-        stage.classList.add("cursor-zoom-out");
-        if (zoomLabel) zoomLabel.textContent = "Reset 1×";
-        if (typeof clientX === "number" && typeof clientY === "number") {
-          applyZoomPan(clientX, clientY);
-        } else {
-          img.style.transformOrigin = "center center";
-          img.style.transform = "scale(2)";
-        }
-      } else {
-        resetCoinZoom();
-      }
-    }
-
-    function highlightActiveTimelineCard(step) {
-      document.querySelectorAll("#coins-timeline-track .timeline-node").forEach((node) => {
-        const isSelected = Number(node.getAttribute("data-timeline-step")) === step;
-        node.classList.toggle("ring-2", isSelected);
-        node.classList.toggle("ring-[var(--accent)]", isSelected);
-        node.classList.toggle("border-[var(--accent)]", isSelected);
-
-        const triggerBtn = node.querySelector(".study-trigger-btn");
-        if (triggerBtn) {
-          triggerBtn.setAttribute("aria-pressed", String(isSelected));
-          triggerBtn.classList.toggle("btn-gold-gradient", isSelected);
-          triggerBtn.classList.toggle("border-transparent", isSelected);
-          triggerBtn.classList.toggle("bg-[var(--background)]/80", !isSelected);
-          triggerBtn.classList.toggle("text-[var(--accent)]", !isSelected);
-          triggerBtn.classList.toggle("border-[var(--accent)]/70", !isSelected);
-        }
-      });
-    }
-
-    function openInlineCoinStudy(step, shouldScroll) {
-      const total = CHRONOLOGICAL_TIMELINE.length;
-      activeTimelineStep = ((step % total) + total) % total;
-      const timelineEntry = CHRONOLOGICAL_TIMELINE[activeTimelineStep];
-      const coin = timelineEntry ? FEATURED_COINS[timelineEntry.coinIndex] : null;
-      const panel = document.getElementById("coin-inline-study");
-      if (!coin || !panel) return;
-
-      resetCoinZoom();
-      highlightActiveTimelineCard(activeTimelineStep);
-
-      const counterEl = document.getElementById("study-coin-counter");
-      const imgEl = document.getElementById("study-coin-image");
-      const periodEl = document.getElementById("study-coin-period");
-      const titleEl = document.getElementById("study-coin-title");
-      const summaryEl = document.getElementById("study-coin-summary");
-      const storyEl = document.getElementById("study-coin-story");
-      const notesEl = document.getElementById("study-coin-notes");
-
-      if (counterEl) {
-        counterEl.textContent = `Closer Study · 0${activeTimelineStep + 1} of 0${total}`;
-      }
-      if (imgEl) {
-        imgEl.src = coin.image;
-        imgEl.alt = coin.alt;
-        imgEl.onerror = function () {
-          this.onerror = null;
-          this.src = `https://placehold.co/960x540/201e1c/c4a574?text=${encodeURIComponent(coin.title)}`;
-        };
-      }
-      if (periodEl) periodEl.textContent = coin.period;
-      if (titleEl) titleEl.textContent = coin.title;
-      if (summaryEl) summaryEl.textContent = coin.summary;
-      if (storyEl) storyEl.textContent = coin.story;
-      if (notesEl) {
-        notesEl.innerHTML = coin.notes
-          .map(
-            (note) => `
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
-                <span>${note}</span>
-              </li>
-            `
-          )
-          .join("");
-      }
-
-      panel.classList.remove("hidden");
-      trackEvent(`coin-study/${coin.slug}`, `Study coin: ${coin.title}`);
-
-      if (shouldScroll) {
-        const header = document.getElementById("site-header");
-        const headerOffset = header ? header.offsetHeight + 16 : 96;
-        const top = panel.getBoundingClientRect().top + window.scrollY - headerOffset;
-        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      }
-    }
-
-    function closeInlineCoinStudy() {
-      const panel = document.getElementById("coin-inline-study");
-      if (!panel) return;
-      resetCoinZoom();
-      activeTimelineStep = -1;
-      highlightActiveTimelineCard(-1);
-      panel.classList.add("hidden");
-    }
-
-    function initInlineCoinStudyControls() {
-      const closeBtn = document.getElementById("study-close-btn");
-      const prevBtn = document.getElementById("study-prev-btn");
-      const nextBtn = document.getElementById("study-next-btn");
-      const discussBtn = document.getElementById("study-discuss-btn");
-      const stage = document.getElementById("study-coin-stage");
-
-      if (closeBtn) closeBtn.addEventListener("click", closeInlineCoinStudy);
-      if (prevBtn) {
-        prevBtn.addEventListener("click", () => openInlineCoinStudy(activeTimelineStep - 1, false));
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => openInlineCoinStudy(activeTimelineStep + 1, false));
-      }
-
-      if (discussBtn) {
-        discussBtn.addEventListener("click", () => {
-          const entry = CHRONOLOGICAL_TIMELINE[activeTimelineStep];
-          const coin = entry ? FEATURED_COINS[entry.coinIndex] : null;
-
-          const inquirySelect = document.getElementById("field-inquiry");
-          const messageField = document.getElementById("field-message");
-          const formEl = document.getElementById("contact-form");
-          const confirmationEl = document.getElementById("contact-confirmation");
-
-          if (formEl && confirmationEl && formEl.classList.contains("hidden")) {
-            confirmationEl.classList.add("hidden");
-            formEl.classList.remove("hidden");
-          }
-
-          if (inquirySelect) {
-            inquirySelect.value = "Coin collecting";
-          }
-          if (messageField && coin) {
-            trackEvent(`coin-discuss/${coin.slug}`, `Discuss coin: ${coin.title}`);
-            messageField.value = `Hi Jackson, I'd love to discuss the ${coin.title} (${coin.period}) from your collection.`;
-          }
-
-          const contactSection = document.getElementById("contact");
-          if (contactSection) {
-            const top = contactSection.getBoundingClientRect().top + window.scrollY - 80;
-            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-          }
-          setTimeout(() => {
-            const nameField = document.getElementById("field-name");
-            if (nameField) nameField.focus();
-          }, 450);
-        });
-      }
-
-      if (stage) {
-        stage.addEventListener("click", (e) => {
-          toggleCoinZoom(e.clientX, e.clientY);
-        });
-        stage.addEventListener("mousemove", (e) => {
-          if (isCoinZoomed) applyZoomPan(e.clientX, e.clientY);
-        });
-        stage.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggleCoinZoom();
-          }
-        });
-      }
-
-      document.addEventListener("keydown", (e) => {
-        const panel = document.getElementById("coin-inline-study");
-        if (!panel || panel.classList.contains("hidden")) return;
-        const tag = document.activeElement && document.activeElement.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-        if (e.key === "Escape") {
-          closeInlineCoinStudy();
-        } else if (e.key === "ArrowLeft") {
-          openInlineCoinStudy(activeTimelineStep - 1, false);
-        } else if (e.key === "ArrowRight") {
-          openInlineCoinStudy(activeTimelineStep + 1, false);
-        }
-      });
     }
 
     /**
@@ -2185,8 +1789,6 @@
       }
       applyCentralizedAssets();
       initAnalytics();
-      renderHistoricalTimeline();
-      initInlineCoinStudyControls();
       initNavigation();
       initScrollReveal();
       initContactFeatures();
