@@ -1112,6 +1112,20 @@
           <p class="max-w-md text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
             Account manager, numismatist, volunteer, and fountain pen enthusiast sharing the interests and communities that shape my work.
           </p>
+          <div class="pt-1">
+            <a
+              data-museum-link
+              href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--accent)] bg-[var(--card)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            >
+              <span>Visit the Ancient Coin Museum</span>
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <!-- Visit Links -->
@@ -1198,6 +1212,7 @@
       contactPhoneHref: "tel:+12045211223",
       youtubeUrl: "https://youtube.com/@jacksongordon7945",
       linkedinUrl: "https://www.linkedin.com/in/jackson-gordon-306b29242/",
+      ancientCoinMuseumUrl: "https://jdog2004g-max.github.io/ancient-coin-museum/",
       affiliations: {
         urbanTactical: "https://urbantactical.com/",
         asperSchool: "https://umanitoba.ca/asper",
@@ -1349,6 +1364,11 @@
       document.querySelectorAll("[data-linkedin-link]").forEach((el) => {
         el.href = SITE_CONFIG.linkedinUrl;
       });
+      document.querySelectorAll("[data-museum-link]").forEach((el) => {
+        if (SITE_CONFIG.ancientCoinMuseumUrl) {
+          el.href = SITE_CONFIG.ancientCoinMuseumUrl;
+        }
+      });
       document.querySelectorAll("[data-affiliation]").forEach((el) => {
         const key = el.getAttribute("data-affiliation");
         if (key && SITE_CONFIG.affiliations && SITE_CONFIG.affiliations[key]) {
@@ -1402,6 +1422,9 @@
       });
       document.querySelectorAll("[data-linkedin-link]").forEach((el) => {
         el.addEventListener("click", () => trackEvent("outbound/linkedin", "LinkedIn profile"));
+      });
+      document.querySelectorAll("[data-museum-link]").forEach((el) => {
+        el.addEventListener("click", () => trackEvent("outbound/ancient-coin-museum", "Ancient Coin Museum"));
       });
 
       if (isLocalPreviewHost()) return;
