@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#262422" />
   <title>Jackson Gordon — Account Manager · Numismatist · Volunteer</title>
   <link rel="canonical" href="https://jacksongordon.ca/" />
-  <meta name="description" content="A personal collection of ancient coins, professional experience, community involvement, and enthusiast pursuits." />
+  <meta name="description" content="Jackson Gordon — Winnipeg-based Key Account Manager at Urban Tactical, ancient Greek and Roman coin collector and speaker, and Manitoba community volunteer." />
   <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
 
   <!-- Open Graph & Social Link Preview Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Jackson Gordon — Account Manager · Numismatist · Volunteer" />
-  <meta property="og:description" content="A personal collection of ancient coins, professional experience, community involvement, and enthusiast pursuits." />
+  <meta property="og:description" content="Winnipeg-based Key Account Manager, ancient Greek and Roman coin collector and speaker, and Manitoba community volunteer." />
   <meta property="og:image" content="https://jacksongordon.ca/jackson-hero-poster.jpg" />
   <meta property="og:url" content="https://jacksongordon.ca/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Jackson Gordon — Account Manager · Numismatist · Volunteer" />
-  <meta name="twitter:description" content="A personal collection of ancient coins, professional experience, community involvement, and enthusiast pursuits." />
+  <meta name="twitter:description" content="Winnipeg-based Key Account Manager, ancient Greek and Roman coin collector and speaker, and Manitoba community volunteer." />
   <meta name="twitter:image" content="https://jacksongordon.ca/jackson-hero-poster.jpg" />
 
   <!-- Structured Data (JSON-LD Person Schema) -->
@@ -55,7 +57,7 @@
   <!-- Google Fonts: Instrument Serif (Display) & Inter (Body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Pre-compiled Production Tailwind Stylesheet -->
   <link rel="stylesheet" href="./styles.css" />
@@ -63,7 +65,7 @@
   <!-- GoatCounter Privacy-Friendly Analytics (cookie-free; ignores localhost automatically) -->
   <script data-goatcounter="https://jdog2004.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-  <!-- Brand Design Tokens & Minimal Editorial Typography Rules -->
+  <!-- Brand Design Tokens, WCAG Contrast Rules, Apple-Inspired Motion & Native Dialog Styles -->
   <style>
     :root {
       --background: #262422;
@@ -74,12 +76,19 @@
       --muted-foreground: #b8b0a0;
       --accent: #c4a574;
       --accent-foreground: #262422;
-      --border: #524f48;
-      --section-light: #35322d;
+      --border: #827d73;
+      --border-subtle: rgba(130, 125, 115, 0.45);
+      --section-light: #302d29;
       --section-dark: #242220;
-      --hero-shade: rgba(0, 0, 0, 0.42);
+      --hero-shade: rgba(0, 0, 0, 0.44);
       --surface-glass: rgba(38, 35, 31, 0.90);
-      --accent-gradient: linear-gradient(90deg, #d4bc8e 0%, #a88452 100%);
+      --accent-gradient: linear-gradient(90deg, #dcc497 0%, #bd9962 100%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
     }
 
     body {
@@ -101,7 +110,40 @@
       font-weight: 400;
     }
 
-    /* Warm gold gradient CTA surface */
+    /* Accessible visually-hidden utility (skip link reveals on focus) */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      border-radius: 9999px;
+      background: var(--accent-gradient);
+      color: var(--accent-foreground);
+      font-weight: 600;
+      font-size: 0.875rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Consistent, High-Contrast Mode-safe keyboard focus outlines */
+    :where(a:any-link, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Warm gold gradient CTA surface (>= 5.7:1 text contrast end-to-end) */
     .btn-gold-gradient {
       background: var(--accent-gradient);
       color: var(--accent-foreground);
@@ -110,41 +152,134 @@
       filter: brightness(1.06);
     }
 
-    /* Subtle museum radial spotlight for ancient coin PNGs */
+    /* Apple-style light-catching subtle top sheen on cards */
+    .surface-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Subtle museum radial spotlight for ancient coin plates */
     .coin-stage {
       background: radial-gradient(circle at 50% 48%, #34302b 0%, #201e1c 75%, #1a1816 100%);
     }
 
-    /* Clickable affiliations strip polish */
-    .affiliation-link .affiliation-arrow {
-      opacity: 0.45;
+    /* Clickable affiliations & outbound arrows */
+    .outbound-arrow {
+      opacity: 0.55;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .affiliation-link:hover .affiliation-arrow,
-    .affiliation-link:focus-visible .affiliation-arrow {
+    .group:hover .outbound-arrow,
+    .group:focus-visible .outbound-arrow {
       opacity: 1;
       transform: translate(1.5px, -1.5px);
     }
-    .affiliation-link:hover .affiliation-role {
-      color: var(--accent);
+
+    /* Apple-inspired opt-in motion: static by default, smooth staggered compositor reveals only when motion is preferred */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-enter {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: heroReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: var(--hero-delay, 0ms);
+      }
+
+      @keyframes heroReveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .js-motion [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px) scale(0.99);
+        transition:
+          opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .js-motion [data-reveal].is-revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .card-lift {
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+      }
+      .card-lift:hover {
+        transform: translateY(-4px);
+      }
     }
 
-    /* Subtle scroll-reveal motion (respects prefers-reduced-motion) */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Native modal <dialog> styling & scroll containment behind modal */
+    dialog.qr-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      background: var(--card);
+      color: var(--foreground);
+      width: min(calc(100vw - 2rem), 26rem);
+      max-height: calc(100dvh - 2rem);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.65);
     }
-    [data-reveal].is-revealed {
-      opacity: 1;
-      transform: translateY(0);
+
+    dialog.qr-dialog:modal {
+      overscroll-behavior: contain;
     }
-    @media (prefers-reduced-motion: reduce) {
-      [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
+
+    dialog.qr-dialog::backdrop {
+      background: rgba(16, 15, 14, 0.74);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.qr-dialog {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+        transition:
+          opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+          display 0.24s,
+          overlay 0.24s;
+        transition-behavior: allow-discrete;
       }
+      dialog.qr-dialog[open] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      @starting-style {
+        dialog.qr-dialog[open] {
+          opacity: 0;
+          transform: translateY(10px) scale(0.97);
+        }
+      }
+    }
+
+    /* Ensure native [hidden] always wins over Tailwind display utilities like .flex */
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Form controls: >= 16px prevents iOS auto-zoom, >= 48px touch comfort */
+    .field-control {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+    }
+    select.field-control {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-image: none;
+    }
+    select.field-control::picker-icon {
+      display: none;
+    }
+    .field-control[aria-invalid="true"] {
+      border-color: #f87171;
     }
 
     /* Custom subtle scrollbar */
@@ -162,20 +297,29 @@
       background: var(--accent);
     }
   </style>
+  <script>
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-motion");
+    }
+  </script>
 </head>
 <body class="antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-foreground)]">
+
+  <!-- Skip to Main Content (WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
   <!-- =====================================================================
        1. STICKY GLASSMORPHIC NAVIGATION BAR
        ===================================================================== -->
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-[#1f1d1b]/80 backdrop-blur-xl border-b border-[var(--border)]/50 transition-all duration-300">
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-[#1f1d1b]/85 backdrop-blur-xl border-b border-[var(--border)]/45 transition-shadow duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Identity -->
-      <a href="#home" class="nav-scroll-link flex items-center gap-3 group rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f1d1b] shrink-0">
+      <a href="#home" class="nav-scroll-link flex items-center gap-3 group rounded-full shrink-0">
         <img
-          data-asset="logo"
           src="./favicon.png"
           alt="Jackson Gordon emblem"
+          width="36"
+          height="36"
           decoding="async"
           onerror="this.onerror=null;this.src='https://placehold.co/64x64/35322d/c4a574?text=JG';"
           class="w-9 h-9 rounded-full object-contain p-0.5 bg-[var(--card)] border border-[var(--border)] group-hover:border-[var(--accent)] transition-colors"
@@ -185,35 +329,36 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation Links + Gold Pill CTA -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-8">
+      <!-- Desktop Navigation Links + Primary Contact CTA -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 lg:gap-8">
         <a href="#home" data-nav="home" class="nav-scroll-link nav-item relative py-2 text-sm font-normal text-[var(--foreground)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--accent)] after:scale-x-100 after:transition-transform after:duration-200">Home</a>
         <a href="#about" data-nav="about" class="nav-scroll-link nav-item relative py-2 text-sm font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--accent)] after:scale-x-0 after:transition-transform after:duration-200">About</a>
         <a href="#pursuits" data-nav="pursuits" class="nav-scroll-link nav-item relative py-2 text-sm font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--accent)] after:scale-x-0 after:transition-transform after:duration-200">Pursuits</a>
-        <a href="#coins" data-nav="coins" class="nav-scroll-link nav-item relative py-2 text-sm font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--accent)] after:scale-x-0 after:transition-transform after:duration-200">Coins</a>
+        <a href="#coins" data-nav="coins" class="nav-scroll-link nav-item relative py-2 text-sm font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--accent)] after:scale-x-0 after:transition-transform after:duration-200">Museum</a>
         <a href="#contact" data-nav="contact" class="nav-scroll-link nav-item relative py-2 text-sm font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--accent)] after:scale-x-0 after:transition-transform after:duration-200">Contact</a>
 
         <a
           href="#contact"
+          data-focus-contact
           class="nav-scroll-link btn-gold-gradient inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-medium shadow-md shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 ml-1"
         >
-          Let's talk
+          Get in touch
         </a>
       </nav>
 
-      <!-- Mobile Menu Toggle Button -->
+      <!-- Mobile Menu Toggle Button (44x44+ target) -->
       <button
         id="mobile-menu-btn"
         type="button"
         aria-expanded="false"
         aria-controls="mobile-menu-drawer"
-        aria-label="Toggle navigation menu"
-        class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/90 text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+        aria-label="Open menu"
+        class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/90 text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
       >
-        <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -222,43 +367,44 @@
     <!-- Mobile Navigation Drawer -->
     <div
       id="mobile-menu-drawer"
-      class="hidden md:hidden border-t border-[var(--border)]/80 bg-[#22201e]/98 backdrop-blur-2xl px-5 pt-3 pb-6 shadow-2xl"
+      class="hidden md:hidden border-t border-[var(--border)]/70 bg-[#22201e]/98 backdrop-blur-2xl px-5 pt-3 pb-6 shadow-2xl"
     >
-      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
-        <a href="#home" data-nav="home" class="nav-scroll-link mobile-nav-link px-3.5 py-3 rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Home</a>
-        <a href="#about" data-nav="about" class="nav-scroll-link mobile-nav-link px-3.5 py-3 rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">About</a>
-        <a href="#pursuits" data-nav="pursuits" class="nav-scroll-link mobile-nav-link px-3.5 py-3 rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Pursuits</a>
-        <a href="#coins" data-nav="coins" class="nav-scroll-link mobile-nav-link px-3.5 py-3 rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Coins</a>
-        <a href="#contact" data-nav="contact" class="nav-scroll-link mobile-nav-link px-3.5 py-3 rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Contact</a>
+      <nav aria-label="Mobile" class="flex flex-col space-y-1">
+        <a href="#home" data-nav="home" class="nav-scroll-link mobile-nav-link px-3.5 py-3 min-h-[44px] flex items-center rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Home</a>
+        <a href="#about" data-nav="about" class="nav-scroll-link mobile-nav-link px-3.5 py-3 min-h-[44px] flex items-center rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">About</a>
+        <a href="#pursuits" data-nav="pursuits" class="nav-scroll-link mobile-nav-link px-3.5 py-3 min-h-[44px] flex items-center rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Pursuits</a>
+        <a href="#coins" data-nav="coins" class="nav-scroll-link mobile-nav-link px-3.5 py-3 min-h-[44px] flex items-center rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Museum</a>
+        <a href="#contact" data-nav="contact" class="nav-scroll-link mobile-nav-link px-3.5 py-3 min-h-[44px] flex items-center rounded-xl text-base text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors">Contact</a>
         <div class="pt-3">
           <a
             href="#contact"
-            class="nav-scroll-link mobile-nav-link btn-gold-gradient w-full inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium shadow-md"
+            data-focus-contact
+            class="nav-scroll-link mobile-nav-link btn-gold-gradient w-full min-h-[48px] inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium shadow-md"
           >
-            Let's talk
+            Get in touch
           </a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1" class="focus:outline-none">
     <!-- =====================================================================
          2. HERO SECTION (#home)
          ===================================================================== -->
     <section
       id="home"
-      style="background-image: url('./jackson-hero-poster.webp'); background-size: cover; background-position: center;"
-      class="scroll-mt-20 relative min-h-[78vh] sm:min-h-[84vh] max-h-[880px] w-full flex items-center justify-center overflow-hidden bg-[var(--section-dark)]"
+      class="scroll-mt-20 relative min-h-[80vh] sm:min-h-[86vh] max-h-[880px] w-full flex items-center justify-center overflow-hidden bg-[var(--section-dark)]"
     >
-      <!-- Background Video + Fallback Poster -->
+      <!-- Background Video + Fast Poster Fallback -->
       <div class="absolute inset-0 z-0">
         <img
           id="hero-poster-fallback"
-          data-asset="heroPoster"
           src="./jackson-hero-poster.webp"
           alt=""
           aria-hidden="true"
+          width="1600"
+          height="900"
           fetchpriority="high"
           decoding="async"
           onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/242220/35322d?text=+';"
@@ -271,146 +417,168 @@
           muted
           loop
           playsinline
+          aria-hidden="true"
           poster="./jackson-hero-poster.webp"
           class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
         >
-          <source
-            id="hero-video-source"
-            type="video/mp4"
-          />
+          <source id="hero-video-source" type="video/mp4" />
         </video>
 
         <!-- Warm Dark Vignette & Readability Gradient Overlays -->
         <div class="absolute inset-0" style="background: var(--hero-shade);"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-[#1f1d1b]/75 via-[#242220]/45 to-[#35322d]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1f1d1b]/75 via-[#242220]/45 to-[#2c2926]"></div>
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(24,22,20,0.68)_100%)]"></div>
       </div>
 
       <!-- Hero Content -->
       <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-28 pb-24 text-center flex flex-col items-center">
-        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border)]/80 bg-[var(--background)]/55 backdrop-blur-md text-xs sm:text-sm tracking-[0.14em] uppercase text-[var(--accent)] mb-5">
-          Account Manager · Numismatist · Volunteer
+        <p class="hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]/65 backdrop-blur-md text-xs sm:text-sm tracking-[0.14em] uppercase text-[var(--accent)] mb-6" style="--hero-delay: 0ms;">
+          Winnipeg, Manitoba · Account Manager · Numismatist · Volunteer
         </p>
 
-        <h1 class="font-serif-display text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-[var(--foreground)] leading-[1.03] mb-5 drop-shadow-sm">
+        <h1 class="hero-enter font-serif-display text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-[var(--foreground)] leading-[1.02] mb-5 drop-shadow-sm" style="--hero-delay: 60ms;">
           Jackson Gordon
         </h1>
 
-        <p class="max-w-2xl text-base sm:text-lg md:text-xl font-light text-[var(--foreground)]/90 leading-relaxed mb-8">
-          A personal collection of ancient coins, professional experience, community involvement, and enthusiast pursuits.
+        <p class="hero-enter max-w-2xl text-base sm:text-lg md:text-xl font-normal text-[var(--foreground)]/90 leading-relaxed mb-9" style="--hero-delay: 120ms;">
+          Key Account Manager at Urban Tactical, collector and speaker in ancient Greek and Roman coinage, and Manitoba community volunteer—always glad to connect over work, coins, or shared interests.
         </p>
 
-        <!-- Dual Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <!-- Dual Action Buttons (#1 Action: Get in touch) -->
+        <div class="hero-enter flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto" style="--hero-delay: 180ms;">
           <a
-            href="#coins"
-            class="nav-scroll-link btn-gold-gradient w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5"
+            href="#contact"
+            data-focus-contact
+            class="nav-scroll-link btn-gold-gradient w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5"
           >
-            <span>Explore the coins</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <span>Get in touch</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
 
           <a
-            href="#about"
-            class="nav-scroll-link w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm sm:text-base font-medium text-[var(--foreground)] border border-[var(--foreground)]/35 bg-[var(--background)]/40 backdrop-blur-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
+            href="#coins"
+            class="nav-scroll-link w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm sm:text-base font-medium text-[var(--foreground)] border border-[var(--border)] bg-[var(--background)]/55 backdrop-blur-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
           >
-            About me
+            Visit the museum
           </a>
         </div>
       </div>
 
-      <!-- Subtle Animated Scroll Cue -->
+      <!-- Subtle Scroll Cue -->
       <a
         href="#about"
-        aria-label="Scroll to about"
-        class="nav-scroll-link absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-colors group"
+        aria-label="Scroll to About section"
+        class="nav-scroll-link absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-colors"
       >
         <span>Scroll</span>
-        <span class="w-px h-7 bg-gradient-to-b from-[var(--accent)] to-transparent animate-pulse"></span>
+        <span class="w-px h-7 bg-gradient-to-b from-[var(--accent)] to-transparent"></span>
       </a>
+
+      <!-- Apple-Style Background Video Pause/Play Control (WCAG 2.2.2) -->
+      <button
+        id="hero-video-toggle"
+        type="button"
+        aria-label="Pause background video"
+        class="hidden absolute bottom-5 right-5 z-10 w-11 h-11 rounded-full border border-[var(--border)] bg-[var(--background)]/65 backdrop-blur-md text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg id="hero-icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+        </svg>
+        <svg id="hero-icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7L8 5z" />
+        </svg>
+      </button>
     </section>
 
     <!-- =====================================================================
-         AT-A-GLANCE AFFILIATIONS & CREDENTIALS STRIP
+         AT-A-GLANCE CLICKABLE AFFILIATIONS & CREDENTIALS STRIP
          ===================================================================== -->
-    <section aria-label="Affiliations and Credentials" class="bg-[#2c2926] border-y border-[var(--border)]/60">
+    <section class="bg-[#2c2926] border-y border-[var(--border)]/50">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-7">
-        <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           <a
+            data-reveal
+            style="--reveal-delay: 0ms;"
             data-affiliation="urbanTactical"
             href="https://urbantactical.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="affiliation-link group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            class="group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/45 lg:pr-5 py-1"
           >
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0" aria-hidden="true"></span>
             <div class="min-w-0">
               <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
                 <span>Urban Tactical</span>
-                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </p>
-              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">Key Account Manager</p>
+              <p class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mt-0.5">Key Account Manager</p>
             </div>
           </a>
 
           <a
+            data-reveal
+            style="--reveal-delay: 75ms;"
             data-affiliation="asperSchool"
             href="https://umanitoba.ca/asper"
             target="_blank"
             rel="noopener noreferrer"
-            class="affiliation-link group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            class="group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/45 lg:pr-5 py-1"
           >
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0" aria-hidden="true"></span>
             <div class="min-w-0">
               <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
                 <span>Asper School of Business</span>
-                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </p>
-              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">B.Comm · Accounting &amp; Marketing</p>
+              <p class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mt-0.5">B.Comm · Expected 2028</p>
             </div>
           </a>
 
           <a
+            data-reveal
+            style="--reveal-delay: 150ms;"
             data-affiliation="manitobaCoinClub"
             href="https://www.manitobacoinclub.org/"
             target="_blank"
             rel="noopener noreferrer"
-            class="affiliation-link group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/50 lg:pr-5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            class="group flex items-start gap-3.5 lg:border-r lg:border-[var(--border)]/45 lg:pr-5 py-1"
           >
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0" aria-hidden="true"></span>
             <div class="min-w-0">
               <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
                 <span>Manitoba Coin Club</span>
-                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </p>
-              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">Board Director &amp; Newsletter Editor</p>
+              <p class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mt-0.5">Board Director &amp; Newsletter Editor</p>
             </div>
           </a>
 
           <a
+            data-reveal
+            style="--reveal-delay: 225ms;"
             data-affiliation="rideForDad"
             href="https://ridefordad.ca/chapter/manitoba/"
             target="_blank"
             rel="noopener noreferrer"
-            class="affiliation-link group flex items-start gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+            class="group flex items-start gap-3.5 py-1"
           >
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"></span>
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0" aria-hidden="true"></span>
             <div class="min-w-0">
               <p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
                 <span>Ride for Dad Manitoba</span>
-                <svg class="affiliation-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </p>
-              <p class="affiliation-role text-sm font-medium text-[var(--foreground)] transition-colors mt-0.5">Media Relations Coordinator</p>
+              <p class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mt-0.5">Media Relations Coordinator</p>
             </div>
           </a>
         </div>
@@ -420,49 +588,58 @@
     <!-- =====================================================================
          3. ABOUT SECTION (#about)
          ===================================================================== -->
-    <section id="about" class="scroll-mt-20 py-16 sm:py-20 bg-[var(--section-light)] border-t border-[var(--border)]/40">
+    <section id="about" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-light)]">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Left Column: Narrative -->
-          <div class="lg:col-span-8 space-y-5">
-            <div class="space-y-2.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Story & Verified Milestones -->
+          <div data-reveal class="lg:col-span-8 space-y-6">
+            <div class="space-y-3">
               <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
                 About
               </span>
-              <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-[var(--foreground)]">
+              <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-[var(--foreground)]">
                 A collector's eye, <em>a community spirit.</em>
               </h2>
-              <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed pt-1">
-                I bring professional curiosity and personal enthusiasm to account management, ancient coins, volunteering, and fountain pen communities.
-              </p>
             </div>
 
-            <div class="h-px w-16 bg-[var(--accent)]/60"></div>
-
             <p class="text-lg sm:text-xl font-medium text-[var(--foreground)] leading-relaxed">
-              I’m Jackson, an account manager, numismatist, and community volunteer based in Winnipeg.
+              I'm Jackson—based in Winnipeg, balancing national account management, university business studies, ancient coin research, and local volunteer leadership.
             </p>
 
             <div class="space-y-4 text-base text-[var(--muted-foreground)] leading-relaxed">
               <p>
-                At Urban Tactical, I serve as a Key Account Manager supplying municipal, law enforcement, military, and fire departments across Canada with tactical gear and uniform programs, alongside completing my B.Comm in Accounting and Marketing at the University of Manitoba's Asper School of Business.
+                Over the past four years in customer service and account management, I've learned that lasting relationships come down to listening closely and following through. Alongside my full-time role at Urban Tactical, I am working toward my B.Comm in Accounting and Marketing at the University of Manitoba's Asper School of Business (expected 2028).
               </p>
               <p>
-                Outside work, I collect and research coins from Ancient Greece and Rome, operate JG Numismatics for custom ancient and Canadian coin sourcing, serve on the board of the Manitoba Coin Club as Communications Director and Newsletter Editor, and deliver educational talks—including having presented at the 2026 Royal Canadian Numismatic Association Annual Convention.
+                Outside work and classes, I spend my time studying the history behind ancient Greek and Roman coinage—a three-year pursuit that has led to presenting at the 2026 Royal Canadian Numismatic Association Annual Convention, serving on the board of the Manitoba Coin Club, volunteering with the Manitoba Motorcycle Ride for Dad, and connecting with fellow fountain pen enthusiasts.
               </p>
-              <p>
-                I also serve as Media Relations Coordinator for the Manitoba Motorcycle Ride for Dad and remain active in the fountain pen collecting community.
-              </p>
+            </div>
+
+            <!-- Apple-Style Verified Snapshot Bar -->
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-[var(--border)]/45">
+              <div data-reveal style="--reveal-delay: 80ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-4 surface-card">
+                <p class="font-serif-display text-3xl sm:text-4xl text-[var(--accent)] leading-none">4 yrs</p>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5">Customer service &amp; account management</p>
+              </div>
+              <div data-reveal style="--reveal-delay: 160ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-4 surface-card">
+                <p class="font-serif-display text-3xl sm:text-4xl text-[var(--accent)] leading-none">3 yrs</p>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5">Ancient Greek &amp; Roman numismatics</p>
+              </div>
+              <div data-reveal style="--reveal-delay: 240ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-4 surface-card">
+                <p class="font-serif-display text-3xl sm:text-4xl text-[var(--accent)] leading-none">2028</p>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5">Expected B.Comm · Asper School</p>
+              </div>
             </div>
           </div>
 
           <!-- Right Column: Framed Portrait -->
-          <div class="lg:col-span-4 w-full flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[320px] aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border)] ring-1 ring-[var(--accent)]/25 bg-[var(--background)] shadow-2xl">
+          <div data-reveal style="--reveal-delay: 140ms;" class="lg:col-span-4 w-full flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[280px] sm:max-w-[310px] lg:max-w-[330px] aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border)] ring-1 ring-[var(--accent)]/25 bg-[var(--background)] shadow-2xl">
               <img
-                data-asset="aboutImage"
                 src="./jackson-personal-2.webp"
                 alt="Portrait of Jackson Gordon among tropical plants"
+                width="900"
+                height="900"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/800x1000/262422/c4a574?text=Jackson+Gordon';"
@@ -477,116 +654,146 @@
     <!-- =====================================================================
          4. PURSUITS SECTION (#pursuits)
          ===================================================================== -->
-    <section id="pursuits" class="scroll-mt-20 py-16 sm:py-20 bg-[var(--section-dark)] border-t border-[var(--border)]/40">
+    <section id="pursuits" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-dark)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
-        <div data-reveal class="max-w-2xl mb-10 sm:mb-12 space-y-2.5">
+        <div data-reveal class="max-w-2xl mb-12 space-y-3">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Pursuits
           </span>
-          <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-[var(--foreground)]">
+          <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-[var(--foreground)]">
             Work, collecting <em>and community.</em>
           </h2>
           <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed pt-1">
-            Three distinct pursuits connected by curiosity, careful communication, and a genuine interest in people.
+            What I focus on day-to-day—and how you can reach out if any of these intersect with what you're working on.
           </p>
         </div>
 
-        <!-- 3-Column Card Grid -->
-        <div data-reveal class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+        <!-- 3-Column Card Grid (Badges placed cleanly in content header — zero image overlap) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
           <!-- Card 1: Key Account Management -->
-          <article class="group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)] flex flex-col shadow-xl transition-all duration-300 hover:border-[var(--accent)]/70 hover:-translate-y-1">
+          <article data-reveal style="--reveal-delay: 0ms;" class="card-lift group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] flex flex-col surface-card">
             <div class="relative h-56 sm:h-60 w-full overflow-hidden bg-[var(--background)]">
               <img
-                data-asset="service1Image"
                 src="./jackson-personal-1.webp"
                 alt="Jackson Gordon standing among tropical plants"
+                width="1000"
+                height="750"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/800x550/262422/c4a574?text=Key+Account+Management';"
                 class="block w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
               />
-              <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-medium tracking-wide bg-[var(--surface-glass)] text-[var(--accent)] border border-[var(--border)] backdrop-blur-md">
-                Professional
-              </span>
             </div>
 
-            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
+                <span class="inline-block text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
+                  Professional · Urban Tactical
+                </span>
                 <h3 class="font-serif-display text-2xl sm:text-3xl font-normal text-[var(--foreground)]">
                   Key Account Management
                 </h3>
-                <p class="text-sm sm:text-base text-[var(--foreground)]/90 leading-relaxed">
-                  Supporting municipal, law enforcement, military, and fire departments across Canada with tactical gear and uniform programs through responsive account management and attentive pipeline coordination.
+                <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                  I coordinate tactical gear and uniform programs for municipal, law enforcement, military, and fire departments across Canada—keeping complex procurement moving and digging past initial specs to understand what each agency truly needs.
                 </p>
               </div>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed pt-3 border-t border-[var(--border)]/60">
-                I keep complex procurement moving, communicate consistently, and dig beneath initial specifications to understand what each agency truly needs.
-              </p>
+              <div class="pt-4 border-t border-[var(--border)]/45">
+                <a
+                  href="#contact"
+                  data-prefill-inquiry="Professional inquiry"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--foreground)] transition-colors py-1"
+                >
+                  <span>Connect professionally</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- Card 2: Numismatics & JG Numismatics -->
-          <article class="group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)] flex flex-col shadow-xl transition-all duration-300 hover:border-[var(--accent)]/70 hover:-translate-y-1">
-            <div class="relative h-56 sm:h-60 w-full overflow-hidden coin-stage flex items-center justify-center p-2 sm:p-3">
+          <article data-reveal style="--reveal-delay: 110ms;" class="card-lift group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] flex flex-col surface-card">
+            <div class="relative h-56 sm:h-60 w-full overflow-hidden coin-stage flex items-center justify-center p-3">
               <img
-                data-asset="service2Image"
                 src="./jackson-coin-6.webp"
-                alt="Ancient Roman silver coin showing an elephant and priestly implements"
+                alt="Ancient Roman silver denarius of Julius Caesar showing an elephant and pontifical emblems"
+                width="1400"
+                height="1050"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/800x550/201e1c/c4a574?text=Numismatics';"
                 class="block w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]"
               />
-              <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-medium tracking-wide bg-[var(--surface-glass)] text-[var(--accent)] border border-[var(--border)] backdrop-blur-md">
-                Collecting
-              </span>
             </div>
 
-            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
+                <span class="inline-block text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
+                  Collecting · JG Numismatics
+                </span>
                 <h3 class="font-serif-display text-2xl sm:text-3xl font-normal text-[var(--foreground)]">
-                  Numismatics &amp; JG Numismatics
+                  Numismatics &amp; Sourcing
                 </h3>
-                <p class="text-sm sm:text-base text-[var(--foreground)]/90 leading-relaxed">
-                  Identifying and documenting ancient Greek and Roman coins, custom sourcing through JG Numismatics, and serving as Communications Director and Newsletter Editor for the Manitoba Coin Club.
+                <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                  I catalog ancient Greek and Roman coinage, operate JG Numismatics for custom ancient and Canadian coin sourcing, edit the Manitoba Coin Club newsletter, and deliver educational talks at club and national convention events.
                 </p>
               </div>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed pt-3 border-t border-[var(--border)]/60">
-                I maintain a structured numismatic catalog, assist collectors in locating specific historical issues, and share educational talks at club and national convention events.
-              </p>
+              <div class="pt-4 border-t border-[var(--border)]/45">
+                <a
+                  href="#contact"
+                  data-prefill-inquiry="Custom coin sourcing (JG Numismatics)"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--foreground)] transition-colors py-1"
+                >
+                  <span>Ask about sourcing or talks</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- Card 3: Community Involvement -->
-          <article class="group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)] flex flex-col shadow-xl transition-all duration-300 hover:border-[var(--accent)]/70 hover:-translate-y-1">
+          <article data-reveal style="--reveal-delay: 220ms;" class="card-lift group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] flex flex-col surface-card">
             <div class="relative h-56 sm:h-60 w-full overflow-hidden bg-[var(--background)]">
               <img
-                data-asset="service3Image"
                 src="./jackson-personal-5.webp"
                 alt="Jackson Gordon outdoors beside a waterfall"
+                width="1000"
+                height="750"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.src='https://placehold.co/800x550/262422/c4a574?text=Community+Involvement';"
                 class="block w-full h-full object-cover object-[center_22%] transition-transform duration-500 group-hover:scale-105"
               />
-              <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full text-xs font-medium tracking-wide bg-[var(--surface-glass)] text-[var(--accent)] border border-[var(--border)] backdrop-blur-md">
-                Volunteer
-              </span>
             </div>
 
-            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
               <div class="space-y-3">
+                <span class="inline-block text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
+                  Volunteer · Community
+                </span>
                 <h3 class="font-serif-display text-2xl sm:text-3xl font-normal text-[var(--foreground)]">
-                  Community Involvement
+                  Community &amp; Enthusiast Groups
                 </h3>
-                <p class="text-sm sm:text-base text-[var(--foreground)]/90 leading-relaxed">
-                  Contributing time and communications leadership as Media Relations Coordinator for the Manitoba Motorcycle Ride for Dad alongside active involvement in the fountain pen enthusiast community.
+                <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+                  I handle media outreach and charitable event promotion as Media Relations Coordinator for the Manitoba Motorcycle Ride for Dad, and stay active in local and online fountain pen collecting circles.
                 </p>
               </div>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed pt-3 border-t border-[var(--border)]/60">
-                Through media outreach, charitable event promotion, and enthusiast gatherings, I help connect local organizations with engaged supporters.
-              </p>
+              <div class="pt-4 border-t border-[var(--border)]/45">
+                <a
+                  href="#contact"
+                  data-prefill-inquiry="Volunteer or community"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--foreground)] transition-colors py-1"
+                >
+                  <span>Connect on events or pens</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -596,14 +803,14 @@
     <!-- =====================================================================
          5. ANCIENT COIN MUSEUM GATEWAY (#coins)
          ===================================================================== -->
-    <section id="coins" class="scroll-mt-20 py-16 sm:py-20 bg-[var(--section-light)] border-t border-[var(--border)]/40">
+    <section id="coins" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-light)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
-        <div data-reveal class="max-w-2xl mb-10 sm:mb-12 space-y-2.5">
+        <div data-reveal class="max-w-2xl mb-12 space-y-3">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Ancient Coin Museum
           </span>
-          <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-[var(--foreground)]">
+          <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-[var(--foreground)]">
             Objects with <em>stories to tell.</em>
           </h2>
           <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed pt-1">
@@ -612,8 +819,8 @@
         </div>
 
         <!-- Ancient Coin Museum Visual Gateway -->
-        <div data-reveal class="rounded-3xl bg-[var(--background)]/75 border border-[var(--border)]/80 p-5 sm:p-7 shadow-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[var(--border)]/60">
+        <div data-reveal class="rounded-3xl bg-[var(--background)]/80 border border-[var(--border)]/70 p-5 sm:p-7 surface-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[var(--border)]/45">
             <div class="flex items-center gap-2.5">
               <span class="text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
                 Digital Exhibition
@@ -628,17 +835,21 @@
           <!-- 4 Highlight Plates Linking Straight to the Museum -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <a
+              data-reveal
+              style="--reveal-delay: 0ms;"
               data-museum-link
               data-museum-source="corinthian-stater"
               href="https://jdog2004g-max.github.io/ancient-coin-museum/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              class="card-lift group rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] overflow-hidden flex flex-col shadow-lg"
             >
-              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/45">
                 <img
                   src="./jackson-coin-3.webp"
                   alt="Both sides of a Corinthian silver stater showing Pegasus and Athena"
+                  width="1400"
+                  height="1050"
                   loading="lazy"
                   decoding="async"
                   onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Corinthian+Stater';"
@@ -654,17 +865,21 @@
             </a>
 
             <a
+              data-reveal
+              style="--reveal-delay: 80ms;"
               data-museum-link
               data-museum-source="ar-quadrigatus"
               href="https://jdog2004g-max.github.io/ancient-coin-museum/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              class="card-lift group rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] overflow-hidden flex flex-col shadow-lg"
             >
-              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/45">
                 <img
                   src="./jackson-coin-1.webp"
                   alt="Both sides of a Roman silver quadrigatus with a paired head and quadriga scene"
+                  width="1400"
+                  height="1050"
                   loading="lazy"
                   decoding="async"
                   onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Roman+Quadrigatus';"
@@ -680,17 +895,21 @@
             </a>
 
             <a
+              data-reveal
+              style="--reveal-delay: 160ms;"
               data-museum-link
               data-museum-source="calpurnius-piso-frugi"
               href="https://jdog2004g-max.github.io/ancient-coin-museum/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              class="card-lift group rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] overflow-hidden flex flex-col shadow-lg"
             >
-              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/45">
                 <img
                   src="./jackson-coin-4.webp"
                   alt="Both sides of a Roman Republican denarius with a portrait and horseman"
+                  width="1400"
+                  height="1050"
                   loading="lazy"
                   decoding="async"
                   onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Calpurnius+Piso+Frugi';"
@@ -706,17 +925,21 @@
             </a>
 
             <a
+              data-reveal
+              style="--reveal-delay: 240ms;"
               data-museum-link
               data-museum-source="trajan-denarius"
               href="https://jdog2004g-max.github.io/ancient-coin-museum/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-lg transition-all duration-300 hover:border-[var(--accent)]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              class="card-lift group rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] overflow-hidden flex flex-col shadow-lg"
             >
-              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/60">
+              <div class="relative h-36 sm:h-40 w-full coin-stage p-2.5 flex items-center justify-center overflow-hidden border-b border-[var(--border)]/45">
                 <img
                   src="./jackson-coin-2.webp"
                   alt="Both sides of a Roman silver denarius showing Trajan and a standing reverse figure"
+                  width="1400"
+                  height="1050"
                   loading="lazy"
                   decoding="async"
                   onerror="this.onerror=null;this.src='https://placehold.co/640x360/201e1c/c4a574?text=Trajan+Denarius';"
@@ -734,17 +957,17 @@
         </div>
 
         <!-- Gateway CTAs: Enter Ancient Coin Museum & Watch Presentations -->
-        <div class="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div data-reveal class="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             data-museum-link
             data-museum-source="gateway-cta"
             href="https://jdog2004g-max.github.io/ancient-coin-museum/"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-gold-gradient w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg shadow-black/25 transition-all duration-200 hover:-translate-y-0.5"
+            class="group btn-gold-gradient w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-lg shadow-black/25 transition-all duration-200 hover:-translate-y-0.5"
           >
             <span>Enter the Ancient Coin Museum</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="outbound-arrow w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
             </svg>
           </a>
@@ -754,12 +977,15 @@
             href="https://youtube.com/@jacksongordon7945"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium text-[var(--foreground)] border border-[var(--border)] bg-[var(--background)]/75 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
+            class="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium text-[var(--foreground)] border border-[var(--border)] bg-[var(--background)]/80 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
             </svg>
             <span>Watch presentations</span>
+            <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+            </svg>
           </a>
         </div>
       </div>
@@ -768,51 +994,51 @@
     <!-- =====================================================================
          6. CONTACT SECTION (#contact)
          ===================================================================== -->
-    <section id="contact" class="scroll-mt-20 py-16 sm:py-20 bg-[var(--section-dark)] border-t border-[var(--border)]/40">
+    <section id="contact" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-dark)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
-        <div data-reveal class="max-w-2xl mb-10 sm:mb-12 space-y-2.5">
+        <div data-reveal class="max-w-2xl mb-12 space-y-3">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Contact
           </span>
-          <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-[var(--foreground)]">
+          <h2 class="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-[var(--foreground)]">
             Let's <em>connect.</em>
           </h2>
           <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed pt-1">
-            For collecting conversations, presentations, professional inquiries, or shared interests, reach out directly.
+            Whether you have a procurement inquiry, a coin you're trying to source, a speaking invitation, or simply want to say hello, reach out directly below.
           </p>
         </div>
 
         <!-- 2-Column Contact Layout -->
-        <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
           <!-- Left Column: Direct Contact Card -->
-          <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-xl">
+          <div data-reveal style="--reveal-delay: 0ms;" class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 p-6 sm:p-7 flex flex-col justify-between space-y-6 surface-card">
             <div class="space-y-2.5">
               <span class="inline-block text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
-                Say hello
+                Direct channels
               </span>
               <h3 class="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--foreground)]">
                 Where to reach me.
               </h3>
               <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed pt-1">
-                Share the question, coin, project, or opportunity you have in mind. Whether you would like to discuss a collection, invite me to give a presentation, connect professionally, or simply exchange ideas around a shared interest, I'd be glad to hear from you.
+                Prefer email, phone, or LinkedIn? Pick whatever is easiest—or save my digital contact card or scan my QR code when we meet in person.
               </p>
             </div>
 
             <div class="space-y-3.5">
-              <div class="h-px w-full bg-[var(--border)]/70 mb-4"></div>
+              <div class="h-px w-full bg-[var(--border)]/45 mb-4"></div>
 
               <!-- Direct Channels -->
               <div class="space-y-3">
                 <!-- Email + One-Click Copy -->
-                <div class="flex items-center gap-2 p-3 rounded-xl bg-[var(--secondary)]/60 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors">
+                <div class="flex items-center gap-2 p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors">
                   <a
                     data-contact-email-link
                     href="mailto:email@jacksongordon.ca"
-                    class="flex items-center gap-3.5 flex-1 min-w-0 group"
+                    class="flex items-center gap-3.5 flex-1 min-w-0 group py-0.5"
                   >
                     <div class="w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       </svg>
                     </div>
@@ -828,10 +1054,9 @@
                     id="copy-email-btn"
                     type="button"
                     aria-label="Copy email address"
-                    title="Copy email address"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)]/80 text-[var(--muted-foreground)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors shrink-0 cursor-pointer"
+                    class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)]/85 text-[var(--foreground)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors shrink-0 cursor-pointer"
                   >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                     <span id="copy-email-label">Copy</span>
@@ -842,10 +1067,10 @@
                 <a
                   data-contact-phone-link
                   href="tel:+12045211223"
-                  class="flex items-center gap-3.5 p-3 rounded-xl bg-[var(--secondary)]/60 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
+                  class="flex items-center gap-3.5 p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
                 >
                   <div class="w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                   </div>
@@ -863,7 +1088,7 @@
                   href="https://www.linkedin.com/in/jackson-gordon-306b29242/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between gap-3.5 p-3 rounded-xl bg-[var(--secondary)]/60 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
+                  class="flex items-center justify-between gap-3.5 p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
                 >
                   <div class="flex items-center gap-3.5 min-w-0">
                     <div class="w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
@@ -878,39 +1103,62 @@
                       </div>
                     </div>
                   </div>
-                  <svg class="w-4 h-4 text-[var(--muted-foreground)] group-hover:text-[var(--accent)] transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  <svg class="outbound-arrow w-4 h-4 text-[var(--muted-foreground)] group-hover:text-[var(--accent)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                   </svg>
                 </a>
               </div>
 
-              <!-- One-Tap Save Contact (.vcf Digital Business Card) -->
-              <div class="pt-1">
+              <!-- In-Person Networking Actions: Save Contact (.vcf) & Show QR Code -->
+              <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   id="save-vcard-btn"
                   type="button"
-                  class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl text-sm font-medium border border-[var(--accent)]/60 bg-[var(--background)]/85 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-all duration-200 cursor-pointer"
+                  class="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-[var(--accent)] bg-[var(--background)]/85 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-all duration-200 cursor-pointer"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M5 20h14a2 2 0 002-2V8l-6-6H5a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
-                  <span id="save-vcard-label">Save Contact Card (.vcf)</span>
+                  <span id="save-vcard-label">Save Contact (.vcf)</span>
+                </button>
+
+                <button
+                  id="open-qr-btn"
+                  type="button"
+                  class="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--background)]/85 text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200 cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h2m4 0h-2m0-3v6" />
+                  </svg>
+                  <span>Show QR Code</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Static-Compatible Contact Form -->
-          <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between shadow-xl">
+          <!-- Right Column: Accessible Contact Form -->
+          <div data-reveal style="--reveal-delay: 120ms;" class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 p-6 sm:p-7 flex flex-col justify-between surface-card">
+            <div class="mb-5 space-y-1">
+              <h3 id="contact-form-heading" class="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--foreground)]">
+                Send a message.
+              </h3>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Fields marked with <span aria-hidden="true" class="text-[var(--accent)]">*</span><span class="visually-hidden">an asterisk</span> are required.
+              </p>
+            </div>
+
+            <!-- Live Status Announcer for Screen Readers -->
+            <div id="contact-live-status" role="status" aria-live="polite" class="visually-hidden"></div>
+
             <!-- Inline Submission Error Banner (outside form so it stays visible in fallback state) -->
             <div
               id="contact-error-banner"
               role="alert"
-              class="hidden mb-4 p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-xs sm:text-sm text-red-200"
+              class="hidden mb-4 p-4 rounded-xl bg-red-950/50 border border-red-400/60 text-sm text-red-200"
             ></div>
 
-            <form id="contact-form" novalidate class="space-y-4">
-              <!-- Silent Spam Honeypot (hidden from human visitors) -->
+            <form id="contact-form" aria-labelledby="contact-form-heading" novalidate class="space-y-4">
+              <!-- Silent Spam Honeypot (hidden from human visitors & assistive tech) -->
               <div class="hidden" aria-hidden="true">
                 <label for="field-honey">Leave this field blank</label>
                 <input id="field-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
@@ -920,15 +1168,18 @@
                 <!-- Name -->
                 <div>
                   <label for="field-name" class="block text-sm font-medium text-[var(--foreground)] mb-2">
-                    Name
+                    Name <span aria-hidden="true" class="text-[var(--accent)]">*</span>
                   </label>
                   <input
                     id="field-name"
                     name="name"
                     type="text"
                     required
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    aria-describedby="error-name"
                     placeholder="Your full name"
-                    class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]/60 text-sm focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-colors"
+                    class="field-control w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]/65 focus:border-[var(--accent)] transition-colors"
                   />
                   <p id="error-name" class="hidden mt-1.5 text-xs text-red-400">Please enter your name.</p>
                 </div>
@@ -936,15 +1187,21 @@
                 <!-- Email -->
                 <div>
                   <label for="field-email" class="block text-sm font-medium text-[var(--foreground)] mb-2">
-                    Email
+                    Email <span aria-hidden="true" class="text-[var(--accent)]">*</span>
                   </label>
                   <input
                     id="field-email"
                     name="email"
                     type="email"
                     required
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    aria-describedby="error-email"
                     placeholder="you@example.com"
-                    class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]/60 text-sm focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-colors"
+                    class="field-control w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]/65 focus:border-[var(--accent)] transition-colors"
                   />
                   <p id="error-email" class="hidden mt-1.5 text-xs text-red-400">Please enter a valid email address.</p>
                 </div>
@@ -959,7 +1216,7 @@
                   <select
                     id="field-inquiry"
                     name="inquiry"
-                    class="w-full appearance-none px-4 py-3 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-colors"
+                    class="field-control w-full appearance-none px-4 py-3 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:border-[var(--accent)] transition-colors"
                   >
                     <option value="">Select an option</option>
                     <option value="Custom coin sourcing (JG Numismatics)">Custom coin sourcing (JG Numismatics)</option>
@@ -970,7 +1227,7 @@
                     <option value="Fountain pens">Fountain pens</option>
                     <option value="General question">General question</option>
                   </select>
-                  <svg class="w-4 h-4 text-[var(--muted-foreground)] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 text-[var(--muted-foreground)] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </div>
@@ -979,15 +1236,16 @@
               <!-- Message -->
               <div>
                 <label for="field-message" class="block text-sm font-medium text-[var(--foreground)] mb-2">
-                  Message
+                  Message <span aria-hidden="true" class="text-[var(--accent)]">*</span>
                 </label>
                 <textarea
                   id="field-message"
                   name="message"
                   rows="4"
                   required
+                  aria-describedby="error-message"
                   placeholder="Tell me what you have in mind."
-                  class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]/60 text-sm focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-colors resize-y"
+                  class="field-control w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]/65 focus:border-[var(--accent)] transition-colors resize-y"
                 ></textarea>
                 <p id="error-message" class="hidden mt-1.5 text-xs text-red-400">Please include a brief message.</p>
               </div>
@@ -997,33 +1255,33 @@
                 <button
                   id="contact-submit-btn"
                   type="submit"
-                  class="btn-gold-gradient inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-md shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  class="btn-gold-gradient min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-md shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <span id="contact-submit-label">Send message</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
-                <span id="contact-mode-hint" class="text-xs text-[var(--muted-foreground)]">
-                  Messages are delivered directly to my inbox.
+                <span class="text-xs text-[var(--muted-foreground)]">
+                  Delivered directly to my inbox—I'll reply personally.
                 </span>
               </div>
             </form>
 
             <!-- Confirmation Card (Shown after submit) -->
             <div id="contact-confirmation" class="hidden space-y-6 py-4">
-              <div class="flex items-start gap-4 p-5 rounded-2xl bg-[var(--background)] border border-[var(--accent)]/60">
+              <div class="flex items-start gap-4 p-5 rounded-2xl bg-[var(--background)] border border-[var(--accent)]">
                 <div class="w-10 h-10 rounded-full bg-[var(--accent)]/15 border border-[var(--accent)] flex items-center justify-center text-[var(--accent)] shrink-0 mt-0.5">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
                 <div class="space-y-1.5">
-                  <h4 id="confirmation-heading" class="font-serif-display text-2xl sm:text-3xl text-[var(--foreground)]">
+                  <h4 id="confirmation-heading" tabindex="-1" class="font-serif-display text-2xl sm:text-3xl text-[var(--foreground)]">
                     Message received
                   </h4>
                   <p id="confirmation-body" class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-                    Thank you. I will reply shortly. If your email app did not open automatically, you can copy your formatted message below and send it to <span class="text-[var(--foreground)]">email@jacksongordon.ca</span>.
+                    Thank you. I will reply personally. If your email app did not open automatically, you can copy your formatted message below and send it to <span class="text-[var(--foreground)]">email@jacksongordon.ca</span>.
                   </p>
                 </div>
               </div>
@@ -1038,9 +1296,9 @@
                 <button
                   id="copy-message-btn"
                   type="button"
-                  class="btn-gold-gradient inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-medium shadow-md transition-all cursor-pointer"
+                  class="btn-gold-gradient min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-medium shadow-md transition-all cursor-pointer"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                   <span id="copy-message-label">Copy message text</span>
@@ -1049,7 +1307,7 @@
                 <a
                   id="reopen-mailto-link"
                   href="mailto:email@jacksongordon.ca"
-                  class="inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                  class="min-h-[44px] inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                 >
                   Open email app
                 </a>
@@ -1057,7 +1315,7 @@
                 <button
                   id="reset-contact-btn"
                   type="button"
-                  class="inline-flex items-center justify-center px-4 py-3 rounded-full text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                  class="min-h-[44px] inline-flex items-center justify-center px-4 py-3 rounded-full text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
                 >
                   Send another message
                 </button>
@@ -1072,16 +1330,17 @@
   <!-- =====================================================================
        7. FOOTER
        ===================================================================== -->
-  <footer class="bg-[var(--background)] border-t border-[var(--border)]">
+  <footer class="bg-[var(--background)] border-t border-[var(--border)]/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-9 border-b border-[var(--border)]/70">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-9 border-b border-[var(--border)]/45">
         <!-- Brand Column -->
         <div class="md:col-span-6 space-y-4">
-          <a href="#home" class="nav-scroll-link inline-flex items-center gap-3 group rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]">
+          <a href="#home" class="nav-scroll-link inline-flex items-center gap-3 group rounded-full">
             <img
-              data-asset="logo"
               src="./favicon.png"
               alt="Jackson Gordon emblem"
+              width="36"
+              height="36"
               loading="lazy"
               decoding="async"
               onerror="this.onerror=null;this.src='https://placehold.co/64x64/35322d/c4a574?text=JG';"
@@ -1100,10 +1359,10 @@
               href="https://jdog2004g-max.github.io/ancient-coin-museum/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--accent)] bg-[var(--card)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              class="group min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--accent)] bg-[var(--card)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-all duration-200"
             >
               <span>Visit the Ancient Coin Museum</span>
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
               </svg>
             </a>
@@ -1115,18 +1374,18 @@
           <h3 class="text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Visit
           </h3>
-          <ul class="space-y-2.5 text-sm text-[var(--muted-foreground)]">
-            <li><a href="#home" class="nav-scroll-link hover:text-[var(--foreground)] transition-colors">Home</a></li>
-            <li><a href="#about" class="nav-scroll-link hover:text-[var(--foreground)] transition-colors">About</a></li>
-            <li><a href="#pursuits" class="nav-scroll-link hover:text-[var(--foreground)] transition-colors">Pursuits</a></li>
-            <li><a href="#coins" class="nav-scroll-link hover:text-[var(--foreground)] transition-colors">Coins</a></li>
-            <li><a href="#contact" class="nav-scroll-link hover:text-[var(--foreground)] transition-colors">Contact</a></li>
+          <ul class="space-y-1 text-sm text-[var(--muted-foreground)]">
+            <li><a href="#home" class="nav-scroll-link inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors">Home</a></li>
+            <li><a href="#about" class="nav-scroll-link inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors">About</a></li>
+            <li><a href="#pursuits" class="nav-scroll-link inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors">Pursuits</a></li>
+            <li><a href="#coins" class="nav-scroll-link inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors">Museum</a></li>
+            <li><a href="#contact" class="nav-scroll-link inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors">Contact</a></li>
             <li>
               <a
                 href="https://jdog2004g-max.github.io/solis-clicker/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-[var(--foreground)] transition-colors"
+                class="inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors"
               >
                 Solis Clicker
               </a>
@@ -1139,9 +1398,9 @@
           <h3 class="text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Contact
           </h3>
-          <ul class="space-y-2.5 text-sm text-[var(--muted-foreground)]">
+          <ul class="space-y-1 text-sm text-[var(--muted-foreground)]">
             <li>
-              <a data-contact-email-link href="mailto:email@jacksongordon.ca" class="hover:text-[var(--foreground)] transition-colors">
+              <a data-contact-email-link href="mailto:email@jacksongordon.ca" class="inline-flex items-center min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors">
                 Email
               </a>
             </li>
@@ -1151,9 +1410,12 @@
                 href="https://youtube.com/@jacksongordon7945"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-[var(--foreground)] transition-colors"
+                class="group inline-flex items-center gap-1.5 min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors"
               >
-                YouTube
+                <span>YouTube</span>
+                <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
               </a>
             </li>
             <li>
@@ -1162,9 +1424,12 @@
                 href="https://www.linkedin.com/in/jackson-gordon-306b29242/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-[var(--foreground)] transition-colors"
+                class="group inline-flex items-center gap-1.5 min-h-[36px] py-1 hover:text-[var(--foreground)] transition-colors"
               >
-                LinkedIn
+                <span>LinkedIn</span>
+                <svg class="outbound-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
               </a>
             </li>
           </ul>
@@ -1180,131 +1445,108 @@
   </footer>
 
   <!-- =====================================================================
-       APPLICATION SCRIPT: CENTRALIZED CONFIG, ASSETS, COINS, NAV & FORM
+       8. NATIVE NETWORKING QR CODE MODAL (<dialog>)
+       ===================================================================== -->
+  <dialog id="qr-modal" closedby="any" aria-labelledby="qr-dialog-title" class="qr-dialog">
+    <div class="p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">Share &amp; Connect</p>
+          <h1 id="qr-dialog-title" class="font-serif-display text-3xl font-normal text-[var(--foreground)] mt-0.5">
+            Scan to connect
+          </h1>
+        </div>
+        <form method="dialog">
+          <button
+            type="submit"
+            autofocus
+            aria-label="Close QR code dialog"
+            class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Accessible Mode Switch: Website vs. Direct Contact Card -->
+      <div role="tablist" aria-label="QR code type" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)]/70">
+        <button
+          id="qr-tab-site"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="qr-panel-site"
+          class="min-h-[40px] px-3 py-2 rounded-lg text-xs sm:text-sm font-medium btn-gold-gradient transition-all cursor-pointer"
+        >
+          Website
+        </button>
+        <button
+          id="qr-tab-vcard"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="qr-panel-vcard"
+          tabindex="-1"
+          class="min-h-[40px] px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer"
+        >
+          Contact Card
+        </button>
+      </div>
+
+      <!-- Panel 1: Website QR (https://jacksongordon.ca/) -->
+      <div id="qr-panel-site" role="tabpanel" aria-labelledby="qr-tab-site" class="flex flex-col items-center space-y-3">
+        <div class="w-56 h-56 p-3 rounded-2xl bg-[#f5f2ea] shadow-inner flex items-center justify-center">
+          <svg role="img" aria-label="QR code linking to https://jacksongordon.ca/" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" class="w-full h-full"><path fill="#f5f2ea" d="M0 0h29v29H0z"/><path stroke="#1e1c1a" d="M2 2.5h7m2 0h2m1 0h1m1 0h1m1 0h1m1 0h7M2 3.5h1m5 0h1m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m2 0h1m2 0h3m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m2 0h2m3 0h1M2 10.5h1m1 0h5m5 0h4m2 0h5M6 11.5h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1M6 12.5h1m1 0h1m2 0h1m2 0h4m2 0h1m1 0h2m1 0h2M2 13.5h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m3 0h1M2 14.5h3m1 0h3m1 0h2m1 0h4m2 0h2m1 0h1m1 0h3M2 15.5h1m1 0h1m2 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1M2 16.5h1m4 0h3m1 0h1m1 0h6m1 0h4m1 0h2M2 17.5h1m2 0h3m1 0h1m3 0h1m4 0h2m1 0h2m3 0h1M2 18.5h1m1 0h3m1 0h2m1 0h1m1 0h3m2 0h5m1 0h1M10 19.5h1m3 0h2m1 0h2m3 0h2M2 20.5h7m3 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3M2 21.5h1m5 0h1m1 0h1m2 0h1m4 0h1m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m2 0h10m1 0h1M2 23.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h3m1 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h2m1 0h1M2 25.5h1m5 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1M2 26.5h7m1 0h1m1 0h1m1 0h3m2 0h1m1 0h6"/></svg>
+        </div>
+        <p class="text-xs text-center text-[var(--muted-foreground)]">
+          Opens <span class="text-[var(--foreground)] font-medium">jacksongordon.ca</span>
+        </p>
+      </div>
+
+      <!-- Panel 2: Offline vCard Contact QR -->
+      <div id="qr-panel-vcard" role="tabpanel" aria-labelledby="qr-tab-vcard" hidden class="flex flex-col items-center space-y-3">
+        <div class="w-56 h-56 p-3 rounded-2xl bg-[#f5f2ea] shadow-inner flex items-center justify-center">
+          <svg role="img" aria-label="QR code to add Jackson Gordon to phone contacts" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 73 73" shape-rendering="crispEdges" class="w-full h-full"><path fill="#f5f2ea" d="M0 0h73v73H0z"/><path stroke="#1e1c1a" d="M2 2.5h7m2 0h4m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m1 0h1m7 0h1m4 0h4m1 0h7M2 3.5h1m5 0h1m2 0h2m2 0h2m1 0h12m1 0h4m3 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m6 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m5 0h3m1 0h1m3 0h2m2 0h1m1 0h1m4 0h1m4 0h1m10 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h4m2 0h1m4 0h1m1 0h1m1 0h1m3 0h3m2 0h4m1 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m1 0h4m2 0h2m3 0h13m2 0h1m2 0h1m1 0h1m9 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h2m4 0h2m1 0h6m4 0h4m3 0h1m7 0h4m1 0h2m2 0h1m1 0h1m1 0h2m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h7m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h1m1 0h1m2 0h2m5 0h2m1 0h1m4 0h1m1 0h2M2 10.5h1m1 0h5m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m1 0h1m1 0h7m1 0h2m1 0h1m2 0h1m1 0h2m7 0h1m5 0h5M5 11.5h1m1 0h1m2 0h2m2 0h1m3 0h4m1 0h1m2 0h2m3 0h1m1 0h2m3 0h6m2 0h1m13 0h1m1 0h3m2 0h1M3 12.5h1m4 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m6 0h2m1 0h5m1 0h1m2 0h2m3 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1M3 13.5h2m4 0h1m2 0h3m1 0h1m4 0h6m3 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h1m6 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1M2 14.5h1m2 0h2m1 0h1m1 0h2m3 0h1m5 0h2m1 0h2m1 0h5m1 0h1m1 0h1m1 0h3m2 0h2m3 0h2m6 0h5m3 0h2m4 0h1M3 15.5h2m2 0h1m1 0h1m1 0h7m3 0h1m1 0h3m1 0h1m1 0h1m3 0h1m4 0h1m2 0h1m2 0h1m1 0h3m1 0h2m2 0h2m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1M6 16.5h10m2 0h1m1 0h2m2 0h3m2 0h1m4 0h1m2 0h2m5 0h1m6 0h1m4 0h1m1 0h2m2 0h1m1 0h2m3 0h2M2 17.5h1m6 0h1m2 0h1m2 0h2m1 0h1m3 0h4m2 0h3m2 0h1m3 0h1m1 0h8m2 0h3m1 0h3m6 0h3m3 0h1m1 0h1M2 18.5h3m1 0h3m1 0h1m3 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m4 0h3m2 0h2m1 0h3m3 0h1m1 0h6m2 0h3m1 0h1m1 0h1m2 0h2m1 0h2M3 19.5h2m1 0h1m3 0h1m1 0h4m2 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h2m4 0h3m1 0h2m1 0h2m3 0h1m1 0h2m1 0h3m3 0h7M2 20.5h2m1 0h1m1 0h2m2 0h4m2 0h3m3 0h1m2 0h1m1 0h4m2 0h4m3 0h1m1 0h1m5 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2M2 21.5h1m4 0h1m1 0h3m2 0h1m5 0h6m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m3 0h2m4 0h1m3 0h3m2 0h1m2 0h2m2 0h4m1 0h1M2 22.5h2m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m1 0h4m2 0h1M4 23.5h1m2 0h1m6 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h3m3 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m5 0h1m1 0h1m1 0h4M3 24.5h1m1 0h5m1 0h3m4 0h1m2 0h1m1 0h1m3 0h1m1 0h2m2 0h4m1 0h4m1 0h3m1 0h1m1 0h2m2 0h2m2 0h5m1 0h3m1 0h1M9 25.5h2m5 0h3m2 0h4m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m3 0h2m2 0h1M3 26.5h2m2 0h2m1 0h1m1 0h1m1 0h6m2 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h3m4 0h4m1 0h2m2 0h1m2 0h4m3 0h3m1 0h1m1 0h1M3 27.5h1m1 0h1m1 0h1m2 0h1m2 0h3m3 0h1m2 0h1m3 0h3m4 0h1m2 0h1m5 0h2m2 0h1m1 0h2m1 0h1m5 0h1m1 0h2m3 0h7M3 28.5h2m3 0h1m2 0h2m3 0h9m6 0h2m5 0h1m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m4 0h4m1 0h3M4 29.5h1m2 0h1m1 0h2m2 0h2m2 0h1m1 0h1m4 0h2m1 0h2m2 0h2m3 0h1m2 0h1m1 0h2m1 0h3m3 0h2m1 0h1m1 0h2m1 0h1m3 0h2m2 0h2m1 0h2M2 30.5h5m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m2 0h1m4 0h2m2 0h2m1 0h4m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h4m1 0h1M3 31.5h1m1 0h2m2 0h3m1 0h2m1 0h3m6 0h1m1 0h1m1 0h1m6 0h1m2 0h1m1 0h2m2 0h2m6 0h2m1 0h3m1 0h3m3 0h3m1 0h1M3 32.5h1m2 0h6m1 0h3m1 0h2m2 0h4m1 0h2m1 0h2m1 0h4m5 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1M2 33.5h3m4 0h1m2 0h1m1 0h2m2 0h3m2 0h1m3 0h1m3 0h2m2 0h3m1 0h1m1 0h1m6 0h2m1 0h1m3 0h2m4 0h1m1 0h1m1 0h1m1 0h3M2 34.5h1m3 0h5m1 0h1m3 0h1m5 0h2m1 0h1m2 0h1m3 0h1m1 0h5m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h5m1 0h1M2 35.5h1m2 0h2m3 0h1m1 0h3m3 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h2m2 0h1m1 0h2m1 0h1m2 0h4m5 0h1m3 0h3m1 0h1M3 36.5h1m1 0h2m1 0h1m1 0h2m1 0h3m2 0h3m2 0h6m2 0h4m1 0h1m1 0h5m1 0h1m2 0h1m1 0h4m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1M2 37.5h1m1 0h3m3 0h5m1 0h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h1m5 0h1m4 0h1m2 0h3m1 0h3m1 0h1m3 0h4M2 38.5h3m1 0h5m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m4 0h2m3 0h5m1 0h3m1 0h1m4 0h2m1 0h3m3 0h1m3 0h9M2 39.5h1m3 0h1m3 0h2m1 0h2m5 0h1m5 0h4m3 0h1m1 0h2m1 0h1m6 0h4m1 0h10m1 0h1m1 0h1m3 0h2m1 0h1M2 40.5h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h9m1 0h1m1 0h1m1 0h2m7 0h1m1 0h1m3 0h7m2 0h2m2 0h5M2 41.5h1m1 0h3m3 0h3m5 0h1m1 0h1m1 0h3m5 0h1m2 0h2m1 0h1m1 0h1m1 0h3m3 0h2m2 0h2m3 0h2m3 0h3m2 0h1m2 0h2M5 42.5h1m2 0h2m1 0h2m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m5 0h1m4 0h1m5 0h2m2 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h4M3 43.5h1m1 0h1m3 0h1m3 0h1m3 0h2m1 0h1m4 0h4m1 0h1m2 0h6m1 0h6m1 0h7m1 0h2m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1M7 44.5h5m2 0h1m1 0h1m3 0h2m1 0h1m2 0h2m3 0h3m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h1m4 0h1m2 0h1m1 0h2m5 0h1M3 45.5h2m2 0h1m2 0h1m1 0h1m3 0h2m1 0h5m4 0h1m1 0h1m2 0h5m2 0h3m1 0h1m5 0h2m1 0h2m3 0h1m1 0h2m1 0h2m1 0h1m1 0h1M3 46.5h1m2 0h3m1 0h1m1 0h1m2 0h2m5 0h1m1 0h2m3 0h1m4 0h1m5 0h1m1 0h1m1 0h5m3 0h1m1 0h2m2 0h1m2 0h2m1 0h3m1 0h3M2 47.5h1m1 0h3m2 0h1m1 0h4m1 0h2m1 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h4m6 0h2M3 48.5h2m3 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m3 0h1m2 0h2m6 0h4m1 0h2m1 0h2M5 49.5h2m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1m1 0h6m3 0h2m2 0h4m1 0h1m5 0h1m2 0h4m3 0h3m1 0h1m1 0h3m1 0h1M3 50.5h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h1m3 0h2m1 0h3m4 0h2m3 0h1m3 0h3m1 0h2m1 0h6m2 0h2m4 0h1m1 0h4m2 0h2M2 51.5h1m2 0h2m2 0h2m1 0h8m3 0h3m4 0h3m1 0h2m1 0h1m2 0h2m3 0h3m3 0h2m1 0h2m4 0h1m1 0h2m3 0h1m1 0h2M2 52.5h1m2 0h2m1 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h3m4 0h1m4 0h1m6 0h1m3 0h1m2 0h1m2 0h1m4 0h1m2 0h8m1 0h1M2 53.5h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h6m2 0h6m2 0h1m2 0h4m4 0h1m5 0h1m2 0h2M2 54.5h1m1 0h3m1 0h1m5 0h3m1 0h2m2 0h3m1 0h1m4 0h2m3 0h4m2 0h1m4 0h2m1 0h1m1 0h1m3 0h3m5 0h2m3 0h1M4 55.5h1m1 0h2m1 0h1m1 0h4m4 0h1m2 0h1m1 0h3m3 0h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m3 0h1m1 0h2M2 56.5h1m2 0h1m1 0h4m2 0h1m2 0h2m3 0h2m1 0h4m1 0h3m2 0h1m3 0h2m5 0h1m1 0h4m3 0h1m2 0h3m4 0h1m1 0h3M2 57.5h1m2 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h4m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h1m6 0h1m1 0h1m1 0h2M3 58.5h1m1 0h5m2 0h1m1 0h1m3 0h4m2 0h2m1 0h1m1 0h2m4 0h1m4 0h1m1 0h1m4 0h1m2 0h1m2 0h1m2 0h1m1 0h2m1 0h5m3 0h1M5 59.5h3m2 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m2 0h4m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m2 0h1m3 0h3M2 60.5h1m1 0h1m1 0h3m3 0h1m2 0h3m1 0h1m4 0h3m1 0h4m1 0h3m1 0h4m1 0h4m1 0h1m1 0h2m1 0h3m2 0h4m1 0h3m1 0h3M2 61.5h1m14 0h1m3 0h1m1 0h1m1 0h3m3 0h2m1 0h3m1 0h2m1 0h1m1 0h4m2 0h4m2 0h2m7 0h1m2 0h2m1 0h1M2 62.5h1m2 0h2m1 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h6m2 0h7m2 0h2m7 0h1m2 0h4m1 0h2m1 0h7m1 0h1M10 63.5h1m2 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m4 0h1m3 0h2m4 0h5m6 0h2m5 0h1m3 0h5M2 64.5h7m2 0h1m2 0h2m2 0h1m1 0h6m2 0h4m1 0h2m1 0h1m1 0h7m2 0h1m1 0h2m1 0h1m4 0h2m1 0h3m1 0h1m1 0h1m3 0h1M2 65.5h1m5 0h1m1 0h1m2 0h1m4 0h1m2 0h2m2 0h5m1 0h2m1 0h1m3 0h2m1 0h4m1 0h3m6 0h2m4 0h2m3 0h2m2 0h1M2 66.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h2m1 0h1m2 0h1m4 0h2m1 0h5m1 0h3m2 0h5m2 0h3m3 0h2m2 0h5m2 0h1M2 67.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h4m2 0h2m2 0h1m2 0h1m3 0h2m1 0h1m1 0h5m2 0h1m2 0h1m1 0h2m3 0h1m2 0h5M2 68.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h3m3 0h1m1 0h1m1 0h2m4 0h3m1 0h3m3 0h1m2 0h1m5 0h2M2 69.5h1m5 0h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h2m6 0h2m1 0h3m1 0h2m3 0h1m1 0h4m3 0h3m3 0h1m1 0h4m3 0h1M2 70.5h7m1 0h1m1 0h1m1 0h3m1 0h3m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m2 0h1m6 0h1m2 0h1m1 0h1m2 0h3m2 0h2"/></svg>
+        </div>
+        <p class="text-xs text-center text-[var(--muted-foreground)]">
+          Adds <span class="text-[var(--foreground)] font-medium">Jackson Gordon</span> directly to phone contacts (works offline)
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
        ===================================================================== -->
   <script>
-    /**
-     * Centralized Site & Delivery Configuration
-     */
     const SITE_CONFIG = {
-      ASSET_BASE_URL: ".",
-      siteName: "Jackson Gordon",
       contactEmail: "email@jacksongordon.ca",
       contactPhone: "204-521-1223",
       contactPhoneHref: "tel:+12045211223",
       youtubeUrl: "https://youtube.com/@jacksongordon7945",
       linkedinUrl: "https://www.linkedin.com/in/jackson-gordon-306b29242/",
       ancientCoinMuseumUrl: "https://jdog2004g-max.github.io/ancient-coin-museum/",
+      heroVideo: "./jackson-hero.mp4",
       affiliations: {
         urbanTactical: "https://urbantactical.com/",
         asperSchool: "https://umanitoba.ca/asper",
         manitobaCoinClub: "https://www.manitobacoinclub.org/",
         rideForDad: "https://ridefordad.ca/chapter/manitoba/"
       },
-      // Privacy-friendly analytics: add one or more IDs to enable automatically on live domains
       analytics: {
-        // Free, cookie-free pageviews & custom events: https://www.goatcounter.com/ (e.g., "jacksongordon")
         goatcounterCode: "jdog2004",
-        // Free, cookie-free pageviews & Core Web Vitals: Cloudflare Dashboard -> Web Analytics token
         cloudflareToken: "",
-        // Optional Google Analytics 4 Measurement ID (e.g., "G-XXXXXXXXXX")
         ga4MeasurementId: ""
       },
-      // Optional overrides: leave blank to use zero-setup FormSubmit AJAX delivery
       web3formsAccessKey: "",
       googleAppsScriptUrl: ""
     };
 
-    const assetUrl = (filename) => {
-      const base = SITE_CONFIG.ASSET_BASE_URL.replace(/\/+$/, "");
-      return `${base}/${filename.replace(/^\/+/, "")}`;
-    };
+    const prefersReducedMotion = () =>
+      Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-    const SITE_ASSETS = {
-      logo: assetUrl("favicon.png"),
-      favicon: assetUrl("favicon.png"),
-      heroVideo: assetUrl("jackson-hero.mp4"),
-      heroPoster: assetUrl("jackson-hero-poster.webp"),
-      aboutImage: assetUrl("jackson-personal-2.webp"),
-      service1Image: assetUrl("jackson-personal-1.webp"),
-      service2Image: assetUrl("jackson-coin-6.webp"),
-      service3Image: assetUrl("jackson-personal-5.webp")
-    };
-
-    /**
-     * Apply Centralized Media & Contact Links Across the DOM
-     */
-    function applyCentralizedAssets() {
-      document.querySelectorAll("[data-asset]").forEach((el) => {
-        const key = el.getAttribute("data-asset");
-        if (key && SITE_ASSETS[key] && el.getAttribute("src") !== SITE_ASSETS[key]) {
-          el.src = SITE_ASSETS[key];
-        }
-      });
-
-      const faviconEl = document.querySelector('link[rel="icon"]');
-      if (faviconEl && SITE_ASSETS.favicon && faviconEl.getAttribute("href") !== SITE_ASSETS.favicon) {
-        faviconEl.href = SITE_ASSETS.favicon;
-      }
-
-      const heroSection = document.getElementById("home");
-      if (heroSection && SITE_ASSETS.heroPoster) {
-        heroSection.style.backgroundImage = `url('${SITE_ASSETS.heroPoster}')`;
-      }
-
-      const videoEl = document.getElementById("hero-bg-video");
-      const sourceEl = document.getElementById("hero-video-source");
-      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-
-      if (videoEl) {
-        videoEl.poster = SITE_ASSETS.heroPoster;
-        if (prefersReducedMotion || saveData) {
-          videoEl.pause();
-          videoEl.classList.add("hidden");
-        } else if (sourceEl && SITE_ASSETS.heroVideo && !sourceEl.getAttribute("src")) {
-          sourceEl.src = SITE_ASSETS.heroVideo;
-          videoEl.load();
-          videoEl.play().catch(() => {});
-        }
-      }
-
-      document.querySelectorAll("[data-contact-email-link]").forEach((el) => {
-        el.href = `mailto:${SITE_CONFIG.contactEmail}`;
-      });
-      document.querySelectorAll("[data-contact-email-text]").forEach((el) => {
-        el.textContent = SITE_CONFIG.contactEmail;
-      });
-      document.querySelectorAll("[data-contact-phone-link]").forEach((el) => {
-        el.href = SITE_CONFIG.contactPhoneHref;
-      });
-      document.querySelectorAll("[data-contact-phone-text]").forEach((el) => {
-        el.textContent = SITE_CONFIG.contactPhone;
-      });
-      document.querySelectorAll("[data-youtube-link]").forEach((el) => {
-        el.href = SITE_CONFIG.youtubeUrl;
-      });
-      document.querySelectorAll("[data-linkedin-link]").forEach((el) => {
-        el.href = SITE_CONFIG.linkedinUrl;
-      });
-      document.querySelectorAll("[data-museum-link]").forEach((el) => {
-        if (SITE_CONFIG.ancientCoinMuseumUrl) {
-          el.href = SITE_CONFIG.ancientCoinMuseumUrl;
-        }
-      });
-      document.querySelectorAll("[data-affiliation]").forEach((el) => {
-        const key = el.getAttribute("data-affiliation");
-        if (key && SITE_CONFIG.affiliations && SITE_CONFIG.affiliations[key]) {
-          el.href = SITE_CONFIG.affiliations[key];
-        }
-      });
-    }
-
-    /**
-     * Privacy-Friendly Analytics Loader & Custom Event Tracker
-     * Supports GoatCounter, Cloudflare Web Analytics, and optional GA4.
-     * Automatically skips localhost/file previews so dev checks never pollute stats.
-     */
     function isLocalPreviewHost() {
       const host = window.location.hostname;
       return window.location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1";
@@ -1314,26 +1556,65 @@
       if (isLocalPreviewHost()) return;
       try {
         if (window.goatcounter && typeof window.goatcounter.count === "function") {
-          window.goatcounter.count({
-            path: eventPath,
-            title: title || eventPath,
-            event: true
-          });
+          window.goatcounter.count({ path: eventPath, title: title || eventPath, event: true });
         }
         if (typeof window.gtag === "function") {
-          window.gtag("event", eventPath.replace(/[^a-zA-Z0-9_]/g, "_"), {
-            event_label: title || eventPath
-          });
+          window.gtag("event", eventPath.replace(/[^a-zA-Z0-9_]/g, "_"), { event_label: title || eventPath });
         }
       } catch (err) {
-        // Keep analytics strictly non-blocking
+        // Non-blocking analytics
+      }
+    }
+
+    function initHeroVideo() {
+      const videoEl = document.getElementById("hero-bg-video");
+      const sourceEl = document.getElementById("hero-video-source");
+      const toggleBtn = document.getElementById("hero-video-toggle");
+      const iconPause = document.getElementById("hero-icon-pause");
+      const iconPlay = document.getElementById("hero-icon-play");
+      if (!videoEl || !sourceEl) return;
+
+      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+
+      function syncToggleUi(isPaused) {
+        if (!toggleBtn) return;
+        toggleBtn.setAttribute("aria-label", isPaused ? "Play background video" : "Pause background video");
+        if (iconPause) iconPause.classList.toggle("hidden", isPaused);
+        if (iconPlay) iconPlay.classList.toggle("hidden", !isPaused);
+      }
+
+      if (prefersReducedMotion() || saveData) {
+        videoEl.pause();
+        videoEl.classList.add("hidden");
+        return;
+      }
+
+      sourceEl.src = SITE_CONFIG.heroVideo;
+      videoEl.load();
+      videoEl.play().then(() => {
+        if (toggleBtn) {
+          toggleBtn.classList.remove("hidden");
+          toggleBtn.classList.add("inline-flex");
+          syncToggleUi(false);
+        }
+      }).catch(() => {});
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          if (videoEl.paused) {
+            videoEl.play().catch(() => {});
+            syncToggleUi(false);
+          } else {
+            videoEl.pause();
+            syncToggleUi(true);
+          }
+        });
       }
     }
 
     function initAnalytics() {
       const cfg = SITE_CONFIG.analytics || {};
 
-      // Wire interaction event listeners (no-ops unless a provider is configured)
       document.querySelectorAll("[data-affiliation]").forEach((el) => {
         el.addEventListener("click", () => {
           const key = el.getAttribute("data-affiliation") || "unknown";
@@ -1349,26 +1630,12 @@
       document.querySelectorAll("[data-museum-link]").forEach((el) => {
         el.addEventListener("click", () => {
           const source = el.getAttribute("data-museum-source");
-          const eventPath = source ? `outbound/ancient-coin-museum/${source}` : "outbound/ancient-coin-museum";
-          trackEvent(eventPath, source ? `Ancient Coin Museum (${source})` : "Ancient Coin Museum");
+          const path = source ? `outbound/ancient-coin-museum/${source}` : "outbound/ancient-coin-museum";
+          trackEvent(path, source ? `Ancient Coin Museum (${source})` : "Ancient Coin Museum");
         });
       });
 
       if (isLocalPreviewHost()) return;
-
-      if (cfg.goatcounterCode && !document.querySelector("script[data-goatcounter]")) {
-        const code = encodeURIComponent(cfg.goatcounterCode.trim());
-        const gcScript = document.createElement("script");
-        gcScript.async = true;
-        gcScript.src = "https://gc.zgo.at/count.js";
-        gcScript.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
-        gcScript.addEventListener("load", () => {
-          if (window.goatcounter && typeof window.goatcounter.count === "function") {
-            window.goatcounter.count();
-          }
-        });
-        document.head.appendChild(gcScript);
-      }
 
       if (cfg.cloudflareToken) {
         const cfScript = document.createElement("script");
@@ -1381,12 +1648,9 @@
       if (cfg.ga4MeasurementId) {
         const id = cfg.ga4MeasurementId.trim();
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function () {
-          window.dataLayer.push(arguments);
-        };
+        window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag("js", new Date());
         window.gtag("config", id, { anonymize_ip: true });
-
         const gaScript = document.createElement("script");
         gaScript.async = true;
         gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
@@ -1394,9 +1658,17 @@
       }
     }
 
-    /**
-     * Navigation Bar: Mobile Drawer, Smooth Offset Scrolling & Active Scroll Spy
-     */
+    function scrollToTarget(target) {
+      if (!target) return;
+      const header = document.getElementById("site-header");
+      const headerOffset = header ? header.offsetHeight : 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReducedMotion() ? "auto" : "smooth"
+      });
+    }
+
     function initNavigation() {
       const header = document.getElementById("site-header");
       const menuBtn = document.getElementById("mobile-menu-btn");
@@ -1404,30 +1676,36 @@
       const iconOpen = document.getElementById("icon-menu-open");
       const iconClose = document.getElementById("icon-menu-close");
 
-      function setMobileMenuOpen(isOpen) {
+      function setMobileMenuOpen(isOpen, restoreFocus) {
         if (!menuDrawer || !menuBtn) return;
         menuDrawer.classList.toggle("hidden", !isOpen);
         menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
         if (iconOpen) iconOpen.classList.toggle("hidden", isOpen);
         if (iconClose) iconClose.classList.toggle("hidden", !isOpen);
+        if (isOpen) {
+          const firstLink = menuDrawer.querySelector("a");
+          if (firstLink) firstLink.focus();
+        } else if (restoreFocus) {
+          menuBtn.focus();
+        }
       }
 
       if (menuBtn && menuDrawer) {
         menuBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          const isCurrentlyHidden = menuDrawer.classList.contains("hidden");
-          setMobileMenuOpen(isCurrentlyHidden);
+          setMobileMenuOpen(menuDrawer.classList.contains("hidden"), false);
         });
 
         document.addEventListener("click", (e) => {
-          if (!menuDrawer.classList.contains("hidden") && !header.contains(e.target)) {
-            setMobileMenuOpen(false);
+          if (!menuDrawer.classList.contains("hidden") && header && !header.contains(e.target)) {
+            setMobileMenuOpen(false, false);
           }
         });
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && !menuDrawer.classList.contains("hidden")) {
-            setMobileMenuOpen(false);
+            setMobileMenuOpen(false, true);
           }
         });
       }
@@ -1440,14 +1718,39 @@
           if (!target) return;
 
           e.preventDefault();
-          setMobileMenuOpen(false);
+          setMobileMenuOpen(false, false);
+          scrollToTarget(target);
 
-          const headerOffset = header ? header.offsetHeight : 80;
-          const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-          window.scrollTo({
-            top: Math.max(0, targetTop),
-            behavior: "smooth"
-          });
+          if (link.hasAttribute("data-focus-contact")) {
+            setTimeout(() => {
+              const nameInput = document.getElementById("field-name");
+              if (nameInput) nameInput.focus({ preventScroll: true });
+            }, prefersReducedMotion() ? 0 : 420);
+          }
+        });
+      });
+
+      // Contextual Pursuits card links pre-fill Inquiry Type & jump to Contact form
+      document.querySelectorAll("[data-prefill-inquiry]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const inquiryValue = link.getAttribute("data-prefill-inquiry") || "";
+          const inquirySelect = document.getElementById("field-inquiry");
+          const formEl = document.getElementById("contact-form");
+          const confirmationEl = document.getElementById("contact-confirmation");
+
+          if (formEl && confirmationEl && formEl.classList.contains("hidden")) {
+            confirmationEl.classList.add("hidden");
+            formEl.classList.remove("hidden");
+          }
+          if (inquirySelect && inquiryValue) {
+            inquirySelect.value = inquiryValue;
+          }
+          scrollToTarget(document.getElementById("contact"));
+          setTimeout(() => {
+            const nameInput = document.getElementById("field-name");
+            if (nameInput) nameInput.focus({ preventScroll: true });
+          }, prefersReducedMotion() ? 0 : 420);
         });
       });
 
@@ -1500,14 +1803,11 @@
       updateActiveNav();
     }
 
-    /**
-     * Subtle Scroll-Reveal Animations
-     */
     function initScrollReveal() {
       const revealEls = document.querySelectorAll("[data-reveal]");
       if (!revealEls.length) return;
 
-      if (!("IntersectionObserver" in window)) {
+      if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
         revealEls.forEach((el) => el.classList.add("is-revealed"));
         return;
       }
@@ -1521,22 +1821,89 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
       );
 
       revealEls.forEach((el) => observer.observe(el));
     }
 
-    /**
-     * Copy Text Helper (Modern Clipboard API with execCommand Fallback)
-     */
+    function initQrDialog() {
+      const dialog = document.getElementById("qr-modal");
+      const openBtn = document.getElementById("open-qr-btn");
+      const tabSite = document.getElementById("qr-tab-site");
+      const tabVcard = document.getElementById("qr-tab-vcard");
+      const panelSite = document.getElementById("qr-panel-site");
+      const panelVcard = document.getElementById("qr-panel-vcard");
+      if (!dialog || !openBtn) return;
+
+      openBtn.addEventListener("click", () => {
+        dialog.showModal();
+        trackEvent("contact/open-qr", "Open QR code modal");
+      });
+
+      // Fallback light-dismiss for Safari (browsers without native closedby support)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e); });
+        dialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && isOutside(e)) dialog.close();
+        });
+      }
+
+      function selectQrTab(mode) {
+        const isSite = mode === "site";
+        if (tabSite && tabVcard) {
+          tabSite.setAttribute("aria-selected", String(isSite));
+          tabSite.tabIndex = isSite ? 0 : -1;
+          tabSite.classList.toggle("btn-gold-gradient", isSite);
+          tabSite.classList.toggle("text-[var(--muted-foreground)]", !isSite);
+
+          tabVcard.setAttribute("aria-selected", String(!isSite));
+          tabVcard.tabIndex = !isSite ? 0 : -1;
+          tabVcard.classList.toggle("btn-gold-gradient", !isSite);
+          tabVcard.classList.toggle("text-[var(--muted-foreground)]", isSite);
+        }
+        if (panelSite) {
+          panelSite.hidden = !isSite;
+          panelSite.classList.toggle("hidden", !isSite);
+        }
+        if (panelVcard) {
+          panelVcard.hidden = isSite;
+          panelVcard.classList.toggle("hidden", isSite);
+        }
+      }
+
+      if (tabSite && tabVcard) {
+        tabSite.addEventListener("click", () => selectQrTab("site"));
+        tabVcard.addEventListener("click", () => {
+          selectQrTab("vcard");
+          trackEvent("contact/qr-vcard-tab", "QR modal Contact Card tab");
+        });
+
+        [tabSite, tabVcard].forEach((tab) => {
+          tab.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              const next = tab === tabSite ? tabVcard : tabSite;
+              selectQrTab(next === tabSite ? "site" : "vcard");
+              next.focus();
+            }
+          });
+        });
+      }
+    }
+
     async function copyTextSafely(text) {
       if (navigator.clipboard && window.isSecureContext) {
         try {
           await navigator.clipboard.writeText(text);
           return true;
         } catch (err) {
-          // Fall through to legacy textarea copy
+          // Fall back to textarea selection
         }
       }
       try {
@@ -1555,11 +1922,15 @@
       }
     }
 
-    /**
-     * Contact Section: Copy Email, .vcf Digital Business Card & Automatic Form Delivery
-     */
     function initContactFeatures() {
-      // 1. One-Click Copy Email Button
+      const liveStatus = document.getElementById("contact-live-status");
+      function announce(msg) {
+        if (!liveStatus) return;
+        liveStatus.textContent = "";
+        setTimeout(() => { liveStatus.textContent = msg; }, 30);
+      }
+
+      // 1. Copy Email
       const copyEmailBtn = document.getElementById("copy-email-btn");
       const copyEmailLabel = document.getElementById("copy-email-label");
       if (copyEmailBtn && copyEmailLabel) {
@@ -1567,13 +1938,12 @@
           const ok = await copyTextSafely(SITE_CONFIG.contactEmail);
           trackEvent("contact/copy-email", "Copy email address");
           copyEmailLabel.textContent = ok ? "Copied" : SITE_CONFIG.contactEmail;
-          setTimeout(() => {
-            copyEmailLabel.textContent = "Copy";
-          }, 2200);
+          if (ok) announce("Email address copied to clipboard.");
+          setTimeout(() => { copyEmailLabel.textContent = "Copy"; }, 2200);
         });
       }
 
-      // 2. One-Tap Digital Business Card (.vcf)
+      // 2. Digital Business Card (.vcf)
       const saveVcardBtn = document.getElementById("save-vcard-btn");
       const saveVcardLabel = document.getElementById("save-vcard-label");
       if (saveVcardBtn) {
@@ -1604,17 +1974,16 @@
           document.body.removeChild(link);
           setTimeout(() => URL.revokeObjectURL(url), 1500);
 
+          trackEvent("contact/download-vcard", "Download contact card (.vcf)");
+          announce("Contact card downloaded.");
           if (saveVcardLabel) {
-            trackEvent("contact/download-vcard", "Download contact card (.vcf)");
-            saveVcardLabel.textContent = "Contact Card Downloaded";
-            setTimeout(() => {
-              saveVcardLabel.textContent = "Save Contact Card (.vcf)";
-            }, 2500);
+            saveVcardLabel.textContent = "Card Downloaded";
+            setTimeout(() => { saveVcardLabel.textContent = "Save Contact (.vcf)"; }, 2500);
           }
         });
       }
 
-      // 3. Automatic AJAX Contact Form Delivery
+      // 3. Accessible AJAX Contact Form
       const form = document.getElementById("contact-form");
       if (!form) return;
 
@@ -1642,6 +2011,51 @@
       const resetContactBtn = document.getElementById("reset-contact-btn");
 
       let lastFormattedMessage = "";
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function setFieldError(input, errorEl, hasError) {
+        if (!input || !errorEl) return;
+        errorEl.classList.toggle("hidden", !hasError);
+        if (hasError) {
+          input.setAttribute("aria-invalid", "true");
+        } else {
+          input.removeAttribute("aria-invalid");
+        }
+      }
+
+      // Validate on blur after interaction; clear errors on input as soon as fixed
+      if (nameInput) {
+        nameInput.addEventListener("blur", () => {
+          if (nameInput.value.trim().length > 0) setFieldError(nameInput, errorName, false);
+        });
+        nameInput.addEventListener("input", () => {
+          if (nameInput.getAttribute("aria-invalid") === "true" && nameInput.value.trim().length > 0) {
+            setFieldError(nameInput, errorName, false);
+          }
+        });
+      }
+      if (emailInput) {
+        emailInput.addEventListener("blur", () => {
+          if (emailInput.value.trim().length > 0) {
+            setFieldError(emailInput, errorEmail, !emailRegex.test(emailInput.value.trim()));
+          }
+        });
+        emailInput.addEventListener("input", () => {
+          if (emailInput.getAttribute("aria-invalid") === "true" && emailRegex.test(emailInput.value.trim())) {
+            setFieldError(emailInput, errorEmail, false);
+          }
+        });
+      }
+      if (messageInput) {
+        messageInput.addEventListener("blur", () => {
+          if (messageInput.value.trim().length > 0) setFieldError(messageInput, errorMessage, false);
+        });
+        messageInput.addEventListener("input", () => {
+          if (messageInput.getAttribute("aria-invalid") === "true" && messageInput.value.trim().length > 0) {
+            setFieldError(messageInput, errorMessage, false);
+          }
+        });
+      }
 
       function showConfirmation(deliveredViaApi, subject, formattedText) {
         lastFormattedMessage = formattedText;
@@ -1654,34 +2068,37 @@
         }
         if (confirmationBody) {
           confirmationBody.innerHTML = deliveredViaApi
-            ? `Thank you. Your message has been delivered directly to <span class="text-[var(--foreground)]">${SITE_CONFIG.contactEmail}</span>, and I'll reply shortly.`
+            ? `Thank you. Your message has been delivered directly to <span class="text-[var(--foreground)]">${SITE_CONFIG.contactEmail}</span>, and I'll reply personally.`
             : `Thank you. Your message is formatted below—click <span class="text-[var(--foreground)]">Open email app</span> or copy the text to send it to <span class="text-[var(--foreground)]">${SITE_CONFIG.contactEmail}</span>.`;
         }
         form.classList.add("hidden");
         if (confirmationCard) confirmationCard.classList.remove("hidden");
+        if (confirmationHeading) confirmationHeading.focus();
+        announce(deliveredViaApi ? "Message sent successfully." : "Message ready to send via your email app.");
       }
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-
-        // Silent honeypot check
-        if (honeyInput && honeyInput.value.trim() !== "") {
-          return;
-        }
+        if (honeyInput && honeyInput.value.trim() !== "") return;
 
         const nameVal = nameInput ? nameInput.value.trim() : "";
         const emailVal = emailInput ? emailInput.value.trim() : "";
         const inquiryVal = inquirySelect && inquirySelect.value ? inquirySelect.value : "General inquiry";
         const messageVal = messageInput ? messageInput.value.trim() : "";
 
-        const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        const nameBad = nameVal.length === 0;
+        const emailBad = !emailRegex.test(emailVal);
+        const msgBad = messageVal.length === 0;
 
-        if (errorName) errorName.classList.toggle("hidden", nameVal.length > 0);
-        if (errorEmail) errorEmail.classList.toggle("hidden", isEmailValid);
-        if (errorMessage) errorMessage.classList.toggle("hidden", messageVal.length > 0);
+        setFieldError(nameInput, errorName, nameBad);
+        setFieldError(emailInput, errorEmail, emailBad);
+        setFieldError(messageInput, errorMessage, msgBad);
         if (errorBanner) errorBanner.classList.add("hidden");
 
-        if (!nameVal || !isEmailValid || !messageVal) {
+        if (nameBad || emailBad || msgBad) {
+          const firstInvalid = nameBad ? nameInput : emailBad ? emailInput : messageInput;
+          if (firstInvalid) firstInvalid.focus();
+          announce("Please fix the highlighted fields before sending.");
           return;
         }
 
@@ -1703,46 +2120,23 @@
             response = await fetch(SITE_CONFIG.googleAppsScriptUrl, {
               method: "POST",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                name: nameVal,
-                email: emailVal,
-                inquiry_type: inquiryVal,
-                subject,
-                message: messageVal
-              })
+              body: JSON.stringify({ name: nameVal, email: emailVal, inquiry_type: inquiryVal, subject, message: messageVal })
             });
           } else if (SITE_CONFIG.web3formsAccessKey) {
             response = await fetch("https://api.web3forms.com/submit", {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({
-                access_key: SITE_CONFIG.web3formsAccessKey,
-                subject,
-                from_name: nameVal,
-                email: emailVal,
-                inquiry_type: inquiryVal,
-                message: messageVal
-              })
+              body: JSON.stringify({ access_key: SITE_CONFIG.web3formsAccessKey, subject, from_name: nameVal, email: emailVal, inquiry_type: inquiryVal, message: messageVal })
             });
           } else {
             response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.contactEmail)}`, {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({
-                name: nameVal,
-                email: emailVal,
-                inquiry_type: inquiryVal,
-                _subject: subject,
-                _captcha: "false",
-                message: messageVal
-              })
+              body: JSON.stringify({ name: nameVal, email: emailVal, inquiry_type: inquiryVal, _subject: subject, _captcha: "false", message: messageVal })
             });
           }
 
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const payload = await response.json().catch(() => null);
           if (payload && (payload.success === false || payload.success === "false")) {
             throw new Error(payload.message || "Delivery not confirmed");
@@ -1752,7 +2146,7 @@
           trackEvent("contact/form-submit", `Contact form: ${inquiryVal}`);
         } catch (err) {
           if (errorBanner) {
-            errorBanner.textContent = `Direct delivery hit a temporary network issue. You can still send your message immediately using the email options below.`;
+            errorBanner.textContent = "Direct delivery hit a temporary network issue. You can still send your message immediately using the email options below.";
             errorBanner.classList.remove("hidden");
           }
           showConfirmation(false, subject, formattedText);
@@ -1766,31 +2160,33 @@
         copyMessageBtn.addEventListener("click", async () => {
           const ok = await copyTextSafely(lastFormattedMessage);
           copyMessageLabel.textContent = ok ? "Copied to clipboard" : "Select text above to copy";
-          setTimeout(() => {
-            copyMessageLabel.textContent = "Copy message text";
-          }, 2400);
+          if (ok) announce("Formatted message copied to clipboard.");
+          setTimeout(() => { copyMessageLabel.textContent = "Copy message text"; }, 2400);
         });
       }
 
       if (resetContactBtn) {
         resetContactBtn.addEventListener("click", () => {
           form.reset();
+          setFieldError(nameInput, errorName, false);
+          setFieldError(emailInput, errorEmail, false);
+          setFieldError(messageInput, errorMessage, false);
           if (errorBanner) errorBanner.classList.add("hidden");
           if (confirmationCard) confirmationCard.classList.add("hidden");
           form.classList.remove("hidden");
+          if (nameInput) nameInput.focus();
         });
       }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       const yearEl = document.getElementById("copyright-year");
-      if (yearEl) {
-        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
-      }
-      applyCentralizedAssets();
+      if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      initHeroVideo();
       initAnalytics();
       initNavigation();
       initScrollReveal();
+      initQrDialog();
       initContactFeatures();
     });
   </script>

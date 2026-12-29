@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#262422" />
+  <title>Page Not Found | Jackson Gordon</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root {
+      --background: #262422;
+      --foreground: #f5f2ea;
+      --card: #35322d;
+      --muted-foreground: #b8b0a0;
+      --accent: #c4a574;
+      --accent-foreground: #262422;
+      --border: #827d73;
+      --accent-gradient: linear-gradient(90deg, #dcc497 0%, #bd9962 100%);
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+    h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .btn-gold-gradient {
+      background: var(--accent-gradient);
+      color: var(--accent-foreground);
+    }
+    .btn-gold-gradient:hover {
+      filter: brightness(1.06);
+    }
+    :where(a:any-link, button):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-[var(--accent)] selection:text-[var(--accent-foreground)]">
+  <header class="border-b border-[var(--border)]/50 bg-[#1f1d1b]/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="/" class="inline-flex items-center gap-3 group rounded-full">
+        <img
+          src="/favicon.png"
+          alt="Jackson Gordon emblem"
+          width="36"
+          height="36"
+          decoding="async"
+          class="w-9 h-9 rounded-full object-contain p-0.5 bg-[var(--card)] border border-[var(--border)] group-hover:border-[var(--accent)] transition-colors"
+        />
+        <span class="font-serif-display text-2xl sm:text-[26px] tracking-tight text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+          Jackson Gordon
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-5 sm:px-8 py-16">
+    <div class="max-w-xl w-full rounded-3xl bg-[var(--card)] border border-[var(--border)] p-8 sm:p-10 text-center space-y-6 shadow-2xl">
+      <p class="text-xs font-medium tracking-[0.2em] uppercase text-[var(--accent)]">Error 404</p>
+      <h1 class="font-serif-display text-5xl sm:text-6xl font-normal leading-[1.05] text-[var(--foreground)]">
+        Page <em>not found.</em>
+      </h1>
+      <p class="text-base text-[var(--muted-foreground)] leading-relaxed">
+        The link you followed may have moved or no longer exists. You can return to the main page or visit the Ancient Coin Museum directly.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="/"
+          class="btn-gold-gradient w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium shadow-md shadow-black/25 transition-all duration-200"
+        >
+          <span>Return home</span>
+        </a>
+        <a
+          href="https://jdog2004g-max.github.io/ancient-coin-museum/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+        >
+          <span>Ancient Coin Museum</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-[var(--border)]/60 py-6 text-center text-xs sm:text-sm text-[var(--muted-foreground)]">
+    <p>© Jackson Gordon · Winnipeg, Manitoba</p>
+  </footer>
+</body>
+</html>
