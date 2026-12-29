@@ -147,9 +147,68 @@
     .btn-gold-gradient {
       background: var(--accent-gradient);
       color: var(--accent-foreground);
+      border: 1px solid transparent;
     }
     .btn-gold-gradient:hover {
       filter: brightness(1.06);
+    }
+
+    /* Proportional responsive vertical rhythm & mobile polish */
+    .section-pad {
+      padding-block: 3.5rem;
+    }
+    .section-head {
+      margin-bottom: 2rem;
+    }
+    .hero-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 0.45rem;
+      row-gap: 0.2rem;
+    }
+    .nowrap {
+      white-space: nowrap;
+    }
+    .contact-channel-val {
+      font-size: 0.8125rem;
+    }
+    .footer-pad {
+      padding-block: 2.5rem;
+    }
+    .footer-link-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (min-width: 640px) {
+      .section-pad {
+        padding-block: 5rem;
+      }
+      .section-head {
+        margin-bottom: 3rem;
+      }
+      .contact-channel-val {
+        font-size: 0.875rem;
+      }
+      .footer-pad {
+        padding-block: 3.5rem;
+      }
+    }
+    @media (min-width: 768px) {
+      .footer-link-cols {
+        display: contents;
+      }
+    }
+    @media (min-width: 1024px) {
+      .section-pad {
+        padding-block: 6rem;
+      }
     }
 
     /* Apple-style light-catching subtle top sheen on cards */
@@ -394,7 +453,7 @@
          ===================================================================== -->
     <section
       id="home"
-      class="scroll-mt-20 relative min-h-[80vh] sm:min-h-[86vh] max-h-[880px] w-full flex items-center justify-center overflow-hidden bg-[var(--section-dark)]"
+      class="scroll-mt-20 relative min-h-[72vh] sm:min-h-[86vh] max-h-[880px] w-full flex items-center justify-center overflow-hidden bg-[var(--section-dark)]"
     >
       <!-- Background Video + Fast Poster Fallback -->
       <div class="absolute inset-0 z-0">
@@ -431,9 +490,15 @@
       </div>
 
       <!-- Hero Content -->
-      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-28 pb-24 text-center flex flex-col items-center">
-        <p class="hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]/65 backdrop-blur-md text-xs sm:text-sm tracking-[0.14em] uppercase text-[var(--accent)] mb-6" style="--hero-delay: 0ms;">
-          Winnipeg, Manitoba · Account Manager · Numismatist · Volunteer
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-24 pb-24 sm:pt-28 sm:pb-24 text-center flex flex-col items-center">
+        <p class="hero-enter hero-pill px-4 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]/65 backdrop-blur-md text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[var(--accent)] mb-5 sm:mb-6" style="--hero-delay: 0ms;">
+          <span class="nowrap">Winnipeg, Manitoba</span>
+          <span aria-hidden="true">·</span>
+          <span class="nowrap">Account Manager</span>
+          <span aria-hidden="true">·</span>
+          <span class="nowrap">Numismatist</span>
+          <span aria-hidden="true">·</span>
+          <span class="nowrap">Volunteer</span>
         </p>
 
         <h1 class="hero-enter font-serif-display text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-[var(--foreground)] leading-[1.02] mb-5 drop-shadow-sm" style="--hero-delay: 60ms;">
@@ -466,11 +531,11 @@
         </div>
       </div>
 
-      <!-- Subtle Scroll Cue -->
+      <!-- Subtle Scroll Cue (desktop/tablet) -->
       <a
         href="#about"
         aria-label="Scroll to About section"
-        class="nav-scroll-link absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-colors"
+        class="nav-scroll-link hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-colors"
       >
         <span>Scroll</span>
         <span class="w-px h-7 bg-gradient-to-b from-[var(--accent)] to-transparent"></span>
@@ -496,8 +561,8 @@
          AT-A-GLANCE CLICKABLE AFFILIATIONS & CREDENTIALS STRIP
          ===================================================================== -->
     <section class="bg-[#2c2926] border-y border-[var(--border)]/50">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-7">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 sm:py-7">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           <a
             data-reveal
             style="--reveal-delay: 0ms;"
@@ -588,9 +653,9 @@
     <!-- =====================================================================
          3. ABOUT SECTION (#about)
          ===================================================================== -->
-    <section id="about" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-light)]">
+    <section id="about" class="scroll-mt-20 section-pad bg-[var(--section-light)]">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Column: Story & Verified Milestones -->
           <div data-reveal class="lg:col-span-8 space-y-6">
             <div class="space-y-3">
@@ -616,25 +681,25 @@
             </div>
 
             <!-- Apple-Style Verified Snapshot Bar -->
-            <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-[var(--border)]/45">
-              <div data-reveal style="--reveal-delay: 80ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-4 surface-card">
-                <p class="font-serif-display text-3xl sm:text-4xl text-[var(--accent)] leading-none">4 yrs</p>
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5">Customer service &amp; account management</p>
+            <div class="pt-4 stats-row gap-2.5 sm:gap-4 border-t border-[var(--border)]/45">
+              <div data-reveal style="--reveal-delay: 80ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-3 sm:p-4 surface-card">
+                <p class="font-serif-display text-2xl sm:text-4xl text-[var(--accent)] leading-none">4 yrs</p>
+                <p class="text-[11px] sm:text-sm text-[var(--muted-foreground)] leading-snug mt-1.5">Account management</p>
               </div>
-              <div data-reveal style="--reveal-delay: 160ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-4 surface-card">
-                <p class="font-serif-display text-3xl sm:text-4xl text-[var(--accent)] leading-none">3 yrs</p>
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5">Ancient Greek &amp; Roman numismatics</p>
+              <div data-reveal style="--reveal-delay: 160ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-3 sm:p-4 surface-card">
+                <p class="font-serif-display text-2xl sm:text-4xl text-[var(--accent)] leading-none">3 yrs</p>
+                <p class="text-[11px] sm:text-sm text-[var(--muted-foreground)] leading-snug mt-1.5">Ancient numismatics</p>
               </div>
-              <div data-reveal style="--reveal-delay: 240ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-4 surface-card">
-                <p class="font-serif-display text-3xl sm:text-4xl text-[var(--accent)] leading-none">2028</p>
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5">Expected B.Comm · Asper School</p>
+              <div data-reveal style="--reveal-delay: 240ms;" class="rounded-2xl bg-[var(--card)]/75 border border-[var(--border)]/60 p-3 sm:p-4 surface-card">
+                <p class="font-serif-display text-2xl sm:text-4xl text-[var(--accent)] leading-none">2028</p>
+                <p class="text-[11px] sm:text-sm text-[var(--muted-foreground)] leading-snug mt-1.5">Expected B.Comm · Asper</p>
               </div>
             </div>
           </div>
 
           <!-- Right Column: Framed Portrait -->
           <div data-reveal style="--reveal-delay: 140ms;" class="lg:col-span-4 w-full flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-[280px] sm:max-w-[310px] lg:max-w-[330px] aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border)] ring-1 ring-[var(--accent)]/25 bg-[var(--background)] shadow-2xl">
+            <div class="relative w-full sm:max-w-[320px] lg:max-w-[330px] aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border)] ring-1 ring-[var(--accent)]/25 bg-[var(--background)] shadow-2xl">
               <img
                 src="./jackson-personal-2.webp"
                 alt="Portrait of Jackson Gordon among tropical plants"
@@ -654,10 +719,10 @@
     <!-- =====================================================================
          4. PURSUITS SECTION (#pursuits)
          ===================================================================== -->
-    <section id="pursuits" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-dark)] border-t border-[var(--border)]/40">
+    <section id="pursuits" class="scroll-mt-20 section-pad bg-[var(--section-dark)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
-        <div data-reveal class="max-w-2xl mb-12 space-y-3">
+        <div data-reveal class="max-w-2xl section-head space-y-3">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Pursuits
           </span>
@@ -670,7 +735,7 @@
         </div>
 
         <!-- 3-Column Card Grid (Badges placed cleanly in content header — zero image overlap) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7 lg:gap-8">
           <!-- Card 1: Key Account Management -->
           <article data-reveal style="--reveal-delay: 0ms;" class="card-lift group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] flex flex-col surface-card">
             <div class="relative h-56 sm:h-60 w-full overflow-hidden bg-[var(--background)]">
@@ -715,7 +780,7 @@
 
           <!-- Card 2: Numismatics & JG Numismatics -->
           <article data-reveal style="--reveal-delay: 110ms;" class="card-lift group rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)]/80 hover:border-[var(--accent)] flex flex-col surface-card">
-            <div class="relative h-56 sm:h-60 w-full overflow-hidden coin-stage flex items-center justify-center p-3">
+            <div class="relative h-56 sm:h-60 w-full overflow-hidden flex items-center justify-center p-1.5 sm:p-2" style="background:#111015;">
               <img
                 src="./jackson-coin-6.webp"
                 alt="Ancient Roman silver denarius of Julius Caesar showing an elephant and pontifical emblems"
@@ -803,10 +868,10 @@
     <!-- =====================================================================
          5. ANCIENT COIN MUSEUM GATEWAY (#coins)
          ===================================================================== -->
-    <section id="coins" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-light)] border-t border-[var(--border)]/40">
+    <section id="coins" class="scroll-mt-20 section-pad bg-[var(--section-light)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
-        <div data-reveal class="max-w-2xl mb-12 space-y-3">
+        <div data-reveal class="max-w-2xl section-head space-y-3">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Ancient Coin Museum
           </span>
@@ -820,12 +885,12 @@
 
         <!-- Ancient Coin Museum Visual Gateway -->
         <div data-reveal class="rounded-3xl bg-[var(--background)]/80 border border-[var(--border)]/70 p-5 sm:p-7 surface-card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[var(--border)]/45">
-            <div class="flex items-center gap-2.5">
-              <span class="text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 sm:pb-5 mb-5 sm:mb-6 border-b border-[var(--border)]/45">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="nowrap text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
                 Digital Exhibition
               </span>
-              <span class="text-xs text-[var(--muted-foreground)]">· Ancient Greece &amp; Rome</span>
+              <span class="nowrap text-xs text-[var(--muted-foreground)]">· Ancient Greece &amp; Rome</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)]">
               Select any highlight or enter below to browse the full museum
@@ -984,10 +1049,10 @@
     <!-- =====================================================================
          6. CONTACT SECTION (#contact)
          ===================================================================== -->
-    <section id="contact" class="scroll-mt-20 py-20 sm:py-24 bg-[var(--section-dark)] border-t border-[var(--border)]/40">
+    <section id="contact" class="scroll-mt-20 section-pad bg-[var(--section-dark)] border-t border-[var(--border)]/40">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <!-- Section Header -->
-        <div data-reveal class="max-w-2xl mb-12 space-y-3">
+        <div data-reveal class="max-w-2xl section-head space-y-3">
           <span class="inline-block text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Contact
           </span>
@@ -1000,9 +1065,9 @@
         </div>
 
         <!-- 2-Column Contact Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <!-- Left Column: Direct Contact Card -->
-          <div data-reveal style="--reveal-delay: 0ms;" class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 p-6 sm:p-7 flex flex-col justify-between space-y-6 surface-card">
+          <div data-reveal style="--reveal-delay: 0ms;" class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 p-5 sm:p-7 flex flex-col justify-between space-y-6 surface-card">
             <div class="space-y-2.5">
               <span class="inline-block text-xs font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
                 Direct channels
@@ -1021,11 +1086,11 @@
               <!-- Direct Channels -->
               <div class="space-y-3">
                 <!-- Email + One-Click Copy -->
-                <div class="flex items-center gap-2 p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors">
+                <div class="flex items-center gap-2 p-2.5 sm:p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors">
                   <a
                     data-contact-email-link
                     href="mailto:email@jacksongordon.ca"
-                    class="flex items-center gap-3.5 flex-1 min-w-0 group py-0.5"
+                    class="flex items-center gap-2.5 sm:gap-3.5 flex-1 min-w-0 group py-0.5"
                   >
                     <div class="w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -1034,7 +1099,7 @@
                     </div>
                     <div class="min-w-0">
                       <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Email</div>
-                      <div data-contact-email-text class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors truncate">
+                      <div data-contact-email-text class="contact-channel-val font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors truncate">
                         email@jacksongordon.ca
                       </div>
                     </div>
@@ -1044,7 +1109,7 @@
                     id="copy-email-btn"
                     type="button"
                     aria-label="Copy email address"
-                    class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)]/85 text-[var(--foreground)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors shrink-0 cursor-pointer"
+                    class="inline-flex items-center gap-1 min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)]/85 text-[var(--foreground)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors shrink-0 cursor-pointer"
                   >
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -1057,7 +1122,7 @@
                 <a
                   data-contact-phone-link
                   href="tel:+12045211223"
-                  class="flex items-center gap-3.5 p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
+                  class="flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
                 >
                   <div class="w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -1066,7 +1131,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Phone</div>
-                    <div data-contact-phone-text class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                    <div data-contact-phone-text class="contact-channel-val font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                       204-521-1223
                     </div>
                   </div>
@@ -1078,9 +1143,9 @@
                   href="https://www.linkedin.com/in/jackson-gordon-306b29242/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between gap-3.5 p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
+                  class="flex items-center justify-between gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 rounded-xl bg-[var(--secondary)]/65 border border-[var(--border)]/70 hover:border-[var(--accent)] transition-colors group"
                 >
-                  <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                     <div class="w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
                       <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -1088,7 +1153,7 @@
                     </div>
                     <div class="min-w-0">
                       <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">LinkedIn</div>
-                      <div class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors truncate">
+                      <div class="contact-channel-val font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors truncate">
                         linkedin.com/in/jackson-gordon
                       </div>
                     </div>
@@ -1127,7 +1192,7 @@
           </div>
 
           <!-- Right Column: Accessible Contact Form -->
-          <div data-reveal style="--reveal-delay: 120ms;" class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 p-6 sm:p-7 flex flex-col justify-between surface-card">
+          <div data-reveal style="--reveal-delay: 120ms;" class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)]/80 p-5 sm:p-7 flex flex-col justify-between surface-card">
             <div class="mb-5 space-y-1">
               <h3 id="contact-form-heading" class="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--foreground)]">
                 Send a message.
@@ -1321,8 +1386,8 @@
        7. FOOTER
        ===================================================================== -->
   <footer class="bg-[var(--background)] border-t border-[var(--border)]/60">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-9 border-b border-[var(--border)]/45">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 footer-pad">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 pb-8 sm:pb-9 border-b border-[var(--border)]/45">
         <!-- Brand Column -->
         <div class="md:col-span-6 space-y-4">
           <a href="#home" class="nav-scroll-link inline-flex items-center gap-3 group rounded-full">
@@ -1357,8 +1422,9 @@
           </div>
         </div>
 
+        <div class="footer-link-cols">
         <!-- Visit Links -->
-        <div class="md:col-span-3 space-y-3">
+        <div class="md:col-span-3 space-y-2.5 sm:space-y-3">
           <h3 class="text-xs font-medium tracking-[0.18em] uppercase text-[var(--accent)]">
             Visit
           </h3>
@@ -1421,6 +1487,7 @@
               </a>
             </li>
           </ul>
+        </div>
         </div>
       </div>
 
